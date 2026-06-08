@@ -402,6 +402,9 @@ def get_form_config(**kwargs):
         quota["maxStorage"] = record_quota["quota_size"]
         quota["maxFileSize"] = record_quota.get("max_file_size") or max_file_size
         quota["quotaIncrease"] = evaluate_quota_increase(record, identity)
+    suggestions_enabled = conf.get("APP_RDM_DEPOSIT_FORM_SUGGESTIONS_ENABLED", False)
+    if callable(suggestions_enabled):
+        suggestions_enabled = suggestions_enabled()
 
     return dict(
         vocabularies=VocabulariesOptions().dump(),
@@ -428,6 +431,7 @@ def get_form_config(**kwargs):
         enabled_transfer_types=list(current_transfer_registry.get_transfer_types()),
         transfer_types=file_transfer_type()["transfer_types"],
         allow_external_doi_versions=conf["RDM_ALLOW_EXTERNAL_DOI_VERSIONING"],
+        suggestions_enabled=bool(suggestions_enabled),
         **kwargs,
     )
 

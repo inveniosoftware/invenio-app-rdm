@@ -37,3 +37,83 @@
 .ui.message.community-branding-error {
   max-width: 25em;
 }
+
+.suggestions-outlet {
+  margin: 1.5rem 0 1rem;
+}
+
+.ui.message.suggestions-message {
+  margin: 0;
+  padding: 1rem;
+  width: fit-content;
+
+  &::after{
+    content: "";
+    position: absolute;
+    top: -10px;
+    width: 20px;
+    height: 20px;
+    background-color: #a9d5de;
+    transform: rotate(45deg);
+    z-index: 1;
+  }
+
+  &::before{
+    content: "";
+    position: absolute;
+    top: -8px;
+    width: 20px;
+    height: 20px;
+    background-color: #f8ffff;
+    transform: rotate(45deg);
+    z-index: 2;
+  }
+
+  &.feedback {
+    background: #f5f5f5;
+
+    &::after{
+      background-color: #d0d0d0;
+    }
+
+    &::before{
+      background-color: #f5f5f5;
+    }
+  }
+
+  .header {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .suggestions-row,
+  .suggestions-list > li {
+    display: flex;
+    align-items: center;
+  }
+  .suggestions-list {
+    gap: 5px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .suggestions-value {
+    flex: 1 1 auto;
+    min-width: 200px;
+    margin-right: 1rem;
+  }
+
+  .suggestions-value span {
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .suggestions-actions {
+    margin-left: auto;
+    min-width: max-content;
+  }
+
+  .suggestions-list {
+    padding-left: 0;
+  }
+}

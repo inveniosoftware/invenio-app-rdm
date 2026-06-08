@@ -959,6 +959,16 @@ section ``active`` settings can change the initial preference for empty sections
 Files, Basic information and discoverable custom-field sections are unaffected.
 """
 
+APP_RDM_DEPOSIT_FORM_SUGGESTIONS_ENABLED = False
+"""Show metadata suggestions in the deposit form.
+
+Either a boolean or a callable returning one, evaluated per request (e.g.
+``lambda: some_permission.can()`` to roll the feature out to some users only).
+Suggestions also need a suggestion backend registered in the frontend (see
+``deposit/suggestions/suggesters.js``); without one this setting has no effect.
+The backend endpoints must still enforce their own permissions.
+"""
+
 APP_RDM_DEPOSIT_FORM_DEFAULTS = {
     "publication_date": lambda: datetime.now().strftime("%Y-%m-%d"),
     "rights": [
