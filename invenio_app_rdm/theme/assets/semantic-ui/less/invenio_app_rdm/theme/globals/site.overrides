@@ -631,3 +631,10 @@ dl.details-list a {
     margin-top: 1.5rem;
   }
 }
+
+/* Prevent long file names from overflowing the file list and preview title */
+#file-list-table tbody td:first-child,
+#preview-file-title {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
