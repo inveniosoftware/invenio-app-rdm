@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2019-2026 CERN.
 # SPDX-FileCopyrightText: 2019-2026 Northwestern University.
-# SPDX-FileCopyrightText: 2021-2025 Graz University of Technology.
+# SPDX-FileCopyrightText: 2021-2026 Graz University of Technology.
 # SPDX-FileCopyrightText: 2022-2026 KTH Royal Institute of Technology.
 # SPDX-FileCopyrightText: 2023 TU Wien
 # SPDX-License-Identifier: MIT
@@ -519,7 +519,7 @@ CELERY_RESULT_BACKEND = "redis://localhost:6379/2"
 # See https://flask-sqlalchemy.palletsprojects.com/en/2.x/config/
 
 SQLALCHEMY_DATABASE_URI = (
-    "postgresql+psycopg2://invenio-app-rdm:invenio-app-rdm@localhost/invenio-app-rdm"
+    "postgresql+psycopg://invenio-app-rdm:invenio-app-rdm@localhost/invenio-app-rdm"
 )
 """Database URI including user and password.
 
