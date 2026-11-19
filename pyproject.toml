@@ -174,8 +174,6 @@ build-backend = "hatchling.build"
 [tool.babel]
 [tool.babel.compile_catalog]
 directory = "invenio_app_rdm/translations/"
-use_fuzzy = true
-
 [tool.babel.extract_messages]
 project = "invenio-app-rdm"
 copyright_holder = "CERN"
@@ -187,6 +185,10 @@ add_comments = "NOTE"
 [tool.babel.init_catalog]
 input_file = "invenio_app_rdm/translations/messages.pot"
 output_dir = "invenio_app_rdm/translations/"
+
+[[tool.babel.mappings]]
+method = "ignore"
+pattern = "**/node_modules/**"
 
 [[tool.babel.mappings]]
 method = "javascript"
