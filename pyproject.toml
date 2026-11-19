@@ -177,6 +177,7 @@ directory = "invenio_app_rdm/translations/"
 use_fuzzy = true
 
 [tool.babel.extract_messages]
+project = "invenio-app-rdm"
 copyright_holder = "CERN"
 msgid_bugs_address = "info@inveniosoftware.org"
 mapping_file = "pyproject.toml"
