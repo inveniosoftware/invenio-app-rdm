@@ -20,7 +20,7 @@ const DEFAULT_VIEWER_PROPS = {
   },
   hideUnchangedLines: true,
   syntaxHighlight: false,
-  virtual: true,
+  virtual: false,
 };
 
 export class RevisionsDiffViewer extends Component {
