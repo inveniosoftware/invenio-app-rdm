@@ -6,7 +6,7 @@
  */
 
 import _get from "lodash/get";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Grid, Icon, Message, Placeholder, List, Divider } from "semantic-ui-react";
 import { i18next } from "@translations/invenio_app_rdm/i18next";
 import PropTypes from "prop-types";
@@ -22,6 +22,8 @@ const deserializeRecord = (record) => ({
   links: record.links,
   pids: record.pids,
   new_draft_parent_doi: record.ui.new_draft_parent_doi,
+  resource_type: record.ui.resource_type,
+  access_status: record.ui.access_status,
 });
 
 const NUMBER_OF_VERSIONS = 5;

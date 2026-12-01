@@ -1,13 +1,13 @@
 /*
  * SPDX-FileCopyrightText: 2021-2025 CERN.
  * SPDX-FileCopyrightText: 2021 Graz University of Technology.
- * SPDX-FileCopyrightText: 2021 TU Wien
+ * SPDX-FileCopyrightText: 2021-2026 TU Wien
  * SPDX-License-Identifier: MIT
  */
 
 import _debounce from "lodash/debounce";
 import _escape from "lodash/escape";
-import React, { Component } from "react";
+import { Component } from "react";
 import PropTypes from "prop-types";
 import { Placeholder, Dropdown, Message } from "semantic-ui-react";
 import { withCancel } from "react-invenio-forms";
@@ -18,17 +18,21 @@ import { http } from "react-invenio-forms";
 export class RecordCitationField extends Component {
   constructor(props) {
     super(props);
+    const citation = props.citation || "";
 
     this.state = {
-      loading: true,
-      citation: "",
+      loading: citation === "",
+      citation: citation,
       error: null,
     };
   }
 
   componentDidMount() {
     const { recordLinks, defaultStyle, includeDeleted } = this.props;
-    this.getCitation(recordLinks, defaultStyle, includeDeleted);
+    const { citation } = this.state;
+    if (citation === "") {
+      this.getCitation(recordLinks, defaultStyle, includeDeleted);
+    }
   }
 
   async componentDidUpdate() {
@@ -164,4 +168,5 @@ RecordCitationField.propTypes = {
   recordLinks: PropTypes.object.isRequired,
   defaultStyle: PropTypes.string.isRequired,
   includeDeleted: PropTypes.bool.isRequired,
+  citation: PropTypes.string,
 };

@@ -10,19 +10,20 @@ import {
   SearchBar,
 } from "@js/invenio_search_ui/components";
 import { i18next } from "@translations/invenio_app_rdm/i18next";
-import React from "react";
+import { useState } from "react";
 import { Count, Sort } from "react-searchkit";
 import { Button, Container, Grid } from "semantic-ui-react";
 import { GridResponsiveSidebarColumn } from "react-invenio-forms";
 import PropTypes from "prop-types";
 
-export const CommunityRecordsSearchAppLayout = ({ config, appName }) => {
-  const [sidebarVisible, setSidebarVisible] = React.useState(false);
+export const CommunityRecordsSearchAppLayout = ({ config, appName = "" }) => {
+  const [sidebarVisible, setSidebarVisible] = useState(false);
 
   return (
     <Container className="rel-pt-2">
+      <SearchBar placeholder={i18next.t("Search records in community...")} />
       <Grid>
-        <Grid.Column only="mobile tablet" mobile={2} tablet={1}>
+        <Grid.Column only="mobile tablet" mobile={2} tablet={1} verticalAlign="middle">
           <Button
             basic
             icon="sliders"
@@ -31,13 +32,16 @@ export const CommunityRecordsSearchAppLayout = ({ config, appName }) => {
           />
         </Grid.Column>
 
-        <Grid.Column mobile={14} tablet={14} computer={12} floated="right">
-          <Grid>
-            <Grid.Column width={16}>
-              <SearchBar placeholder={i18next.t("Search records in community...")} />
-            </Grid.Column>
-
-            <Grid.Column width={4} textAlign="left">
+        <Grid.Column
+          mobile={14}
+          tablet={15}
+          computer={12}
+          floated="right"
+          verticalAlign="middle"
+        >
+          {/* Flex layout keeps count on one line and aligns sort controls */}
+          <div className="flex align-items-center justify-space-between">
+            <div className="community-records-search-count">
               <Count
                 label={(cmp) => (
                   <>
@@ -45,8 +49,8 @@ export const CommunityRecordsSearchAppLayout = ({ config, appName }) => {
                   </>
                 )}
               />
-            </Grid.Column>
-            <Grid.Column width={12} textAlign="right">
+            </div>
+            <div className="community-records-search-sort">
               <Sort
                 values={config.sortOptions}
                 label={(cmp) => (
@@ -56,8 +60,8 @@ export const CommunityRecordsSearchAppLayout = ({ config, appName }) => {
                   </>
                 )}
               />
-            </Grid.Column>
-          </Grid>
+            </div>
+          </div>
         </Grid.Column>
 
         <Grid.Row>
@@ -83,8 +87,4 @@ export const CommunityRecordsSearchAppLayout = ({ config, appName }) => {
 CommunityRecordsSearchAppLayout.propTypes = {
   config: PropTypes.object.isRequired,
   appName: PropTypes.string,
-};
-
-CommunityRecordsSearchAppLayout.defaultProps = {
-  appName: "",
 };

@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2019-2025 CERN.
+# SPDX-FileCopyrightText: 2019-2026 CERN.
 # SPDX-FileCopyrightText: 2019-2026 Northwestern University.
 # SPDX-FileCopyrightText: 2022-2026 Graz University of Technology.
 # SPDX-FileCopyrightText: 2025 University of Münster.
@@ -10,7 +10,7 @@
 [project]
 name = "invenio-app-rdm"
 description = "Invenio Research Data Management."
-readme = "README.rst"
+readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 authors = [
@@ -43,7 +43,7 @@ dependencies = [
 
   # Invenio auth bundle
   "invenio-access>=7.0.0,<8.0.0",
-  "invenio-accounts>=9.0.0,<10.0.0",
+  "invenio-accounts>=10.0.0,<11.0.0",
   "invenio-oauth2server>=6.0.0,<7.0.0",
   "invenio-oauthclient>=9.0.0,<10.0.0",
   "invenio-userprofiles>=7.0.0,<8.0.0",
@@ -56,21 +56,22 @@ dependencies = [
   "invenio-records>=6.0.0,<7.0.0",
   "invenio-records-rest>=6.0.0,<7.0.0",
   "invenio-records-ui>=5.0.0,<6.0.0",
-  "invenio-search-ui>=5.0.0,<6.0.0",
+  "invenio-search-ui>=6.0.0,<7.0.0",
 
   # Invenio files bundle
   "invenio-files-rest>=6.0.0,<7.0.0",
-  "invenio-previewer>=6.0.0,<7.0.0",
+  "invenio-previewer>=7.0.0,<8.0.0",
   "invenio-records-files>=4.0.0,<5.0.0",
 
   # Invenio-App-RDM
   "cairosvg>=2.5.2,<3.0.0",
-  "invenio-audit-logs>=4.0.0,<5.0.0",
-  "invenio-banners>=8.0.0,<9.0.0",
-  "invenio-collections>=10.0.0,<11.0.0",
-  "invenio-communities>=29.0.0,<30.0.0",
-  "invenio-pages>=10.0.0,<11.0.0",
-  "invenio-rdm-records>=35.0.0,<36.0.0",
+  "invenio-administration>=8.0.0,<9.0.0",
+  "invenio-audit-logs>=5.0.0,<6.0.0",
+  "invenio-banners>=9.0.0,<10.0.0",
+  "invenio-collections>=11.0.0,<12.0.0",
+  "invenio-communities>=30.0.0,<31.0.0",
+  "invenio-pages>=11.0.0,<12.0.0",
+  "invenio-rdm-records>=38.0.0,<39.0.0",
   "invenio-sitemap>=0.1.0,<2.0.0",
 ]
 dynamic = ["version"]
@@ -106,9 +107,14 @@ invenio_app_rdm_theme = "invenio_app_rdm.theme.webpack:theme"
 
 [project.entry-points."invenio_base.api_apps"]
 profiler = "invenio_app_rdm.ext:MultiProfiler"
+invenio_app_rdm = "invenio_app_rdm.ext:InvenioAppRDM"
+
+[project.entry-points."invenio_base.api_blueprints"]
+invenio_app_rdm_administration_moderation_requests = "invenio_app_rdm.views:create_administration_moderation_requests_bp"
 
 [project.entry-points."invenio_base.apps"]
 profiler = "invenio_app_rdm.ext:MultiProfiler"
+invenio_app_rdm = "invenio_app_rdm.ext:InvenioAppRDM"
 
 [project.entry-points."invenio_base.blueprints"]
 invenio_app_rdm = "invenio_app_rdm.theme.views:create_blueprint"
@@ -151,10 +157,12 @@ profiler = [
 s3 = [
   "invenio-s3>=6.0.0,<7.0.0",
 ]
+saml = [
+  "invenio-saml>=5.0.0,<6.0.0",
+]
 tests = [
   "pytest-black>=0.6.0",
   "pytest-invenio>=4.0.0,<5.0.0",
-  "sphinx>=4.5.0",
   "time-machine>=2.12.0,<3.0.0",
 ]
 
@@ -215,7 +223,7 @@ profile = "black"
 add_ignore = "D401"
 
 [tool.pytest.ini_options]
-addopts = '--black --isort --pydocstyle --doctest-glob="*.rst" --doctest-modules --cov=invenio_app_rdm --cov-report=term-missing'
+addopts = '--black --isort --pydocstyle --doctest-modules --cov=invenio_app_rdm --cov-report=term-missing'
 filterwarnings = ["ignore::marshmallow.warnings.RemovedInMarshmallow4Warning"]
 testpaths = "tests invenio_app_rdm"
 live_server_scope = "module"

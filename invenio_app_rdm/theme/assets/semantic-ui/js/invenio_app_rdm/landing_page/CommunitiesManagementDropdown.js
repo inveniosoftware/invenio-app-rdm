@@ -6,7 +6,7 @@
 
 import { PendingCommunitiesModal } from "./PendingCommunitiesModal/PendingCommunitiesModal";
 import { RecordCommunitySubmissionModal } from "./RecordCommunitySubmission/RecordCommunitySubmissionModal";
-import React, { Component } from "react";
+import { Component, createRef } from "react";
 import PropTypes from "prop-types";
 import { Dropdown, Icon } from "semantic-ui-react";
 import { i18next } from "@translations/invenio_app_rdm/i18next";
@@ -21,17 +21,12 @@ export class CommunitiesManagementDropdown extends Component {
       visibleSuccessAction: false,
       actionFeedback: "",
     };
-    this.dropdownRef = React.createRef();
+    this.dropdownRef = createRef();
   }
 
   focusDropdownRef = () => {
     // A11y: Bring focus to the dropdown menu (e.g. when the modal closes)
-    const {
-      current: {
-        ref: { current: dropdownToggle },
-      },
-    } = this.dropdownRef;
-    dropdownToggle.focus();
+    this.dropdownRef.current?.focus?.();
   };
 
   handleSuccessAction = (data, text) => {
@@ -178,8 +173,4 @@ CommunitiesManagementDropdown.propTypes = {
   actionSucceed: PropTypes.func,
   searchConfig: PropTypes.object.isRequired,
   record: PropTypes.object.isRequired,
-};
-
-CommunitiesManagementDropdown.defaultProps = {
-  actionSucceed: undefined,
 };
