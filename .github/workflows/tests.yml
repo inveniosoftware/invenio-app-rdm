@@ -32,7 +32,7 @@ on:
 
 jobs:
   Python:
-      uses: inveniosoftware/workflows/.github/workflows/tests-python.yml@master
+      uses: inveniosoftware/workflows/.github/workflows/tests-rdm-python.yml@master
       with:
         extras: "tests"
   JS:
