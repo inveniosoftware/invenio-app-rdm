@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2024 CERN.
+ * SPDX-FileCopyrightText: 2024-2026 CERN.
  * SPDX-FileCopyrightText: 2024 KTH Royal Institute of Technology.
  * SPDX-License-Identifier: MIT
  */
@@ -23,7 +23,6 @@ export class AccessRequestForm extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      data: undefined,
       loading: false,
       error: undefined,
       modalOpen: false,
@@ -64,8 +63,7 @@ export class AccessRequestForm extends Component {
     this.setState({ modalOpen: false });
   };
 
-  handleSuccess = (response) => {
-    const { data } = this.state;
+  handleSuccess = (data) => {
     const { isAnonymous = true } = this.props;
     if (isAnonymous) {
       this.setState({ modalOpen: true });
@@ -85,8 +83,8 @@ export class AccessRequestForm extends Component {
     this.cancellableAction = withCancel(http.post(postUrl, payload));
     try {
       const response = await this.cancellableAction.promise;
-      this.setState({ loading: false, data: response.data, error: undefined });
-      this.handleSuccess();
+      this.setState({ loading: false, error: undefined });
+      this.handleSuccess(response.data);
     } catch (error) {
       if (error === "UNMOUNTED") return;
 
