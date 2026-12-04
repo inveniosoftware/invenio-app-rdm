@@ -337,6 +337,34 @@ def pass_file_metadata(f):
     return view
 
 
+def pass_file_content(f):
+    """Decorate a view to pass a file's content using the files service."""
+
+    @wraps(f)
+    def view(**kwargs):
+        pid_value = kwargs.get("pid_value")
+        file_key = kwargs.get("filename")
+        is_preview = kwargs.get("is_preview")
+        read_kwargs = {
+            "id_": pid_value,
+            "file_key": file_key,
+            "identity": g.identity,
+        }
+
+        if is_preview:
+            try:
+                files = draft_files_service().get_file_content(**read_kwargs)
+            except NoResultFound:
+                files = files_service().get_file_content(**read_kwargs)
+        else:
+            files = files_service().get_file_content(**read_kwargs)
+
+        kwargs["file_content"] = files
+        return f(**kwargs)
+
+    return view
+
+
 def pass_record_files(f):
     """Decorate a view to pass a record's files using the files service."""
 

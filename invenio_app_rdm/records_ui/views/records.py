@@ -49,6 +49,7 @@ from .decorators import (
     add_signposting_landing_page,
     add_signposting_metadata_resources,
     pass_container_item,
+    pass_file_content,
     pass_file_item,
     pass_file_metadata,
     pass_include_deleted,
@@ -430,6 +431,7 @@ def record_export(
 @pass_include_deleted
 @pass_record_or_draft(expand=False)
 @pass_file_metadata
+@pass_file_content
 @pass_is_iframe
 def record_file_preview(
     pid_value,
