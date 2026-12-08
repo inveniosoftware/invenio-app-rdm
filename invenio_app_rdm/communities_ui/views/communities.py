@@ -180,7 +180,7 @@ def community_collection(
             slug=collection_slug,
             tree_slug=tree_slug,
         )
-    except (CollectionNotFound, CollectionTreeNotFound):
+    except CollectionNotFound, CollectionTreeNotFound:
         abort(404)
 
     try:
