@@ -107,7 +107,7 @@ def _resolve_topic_record(request):
         try:
             # read published record
             record = current_rdm_records_service.read(g.identity, pid, expand=True)
-        except (NoResultFound, RecordDeletedException, PermissionDeniedError):
+        except NoResultFound, RecordDeletedException, PermissionDeniedError:
             # record tab not displayed when the record is not found
             # the request is probably not open anymore
             pass
