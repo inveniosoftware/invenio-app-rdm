@@ -20,7 +20,7 @@ from .communities_ui.views.ui import _show_browse_page
 try:
     from flask_multiprofiler import MultiProfiler
 
-except (ImportError, ModuleNotFoundError):
+except ImportError, ModuleNotFoundError:
 
     class MultiProfiler:
         """Dummy profiler for entrypoints if Flask-MultiProfiler isn't installed.
