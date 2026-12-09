@@ -634,7 +634,8 @@ dl.details-list a {
 
 /* Prevent long file names from overflowing the file list and preview title */
 #file-list-table tbody td:first-child,
-#preview-file-title {
+#preview-file-title,
+#record-files .file-box-message {
   word-break: normal;
   overflow-wrap: anywhere;
 }
