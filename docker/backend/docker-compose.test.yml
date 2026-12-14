@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: MIT
+#
+# Backend test suite against real, throw-away services (no volumes, no
+# credentials). Equivalent to ./run-tests.sh but needs only Docker on the host.
+#
+#   docker compose -f docker/backend/docker-compose.test.yml run --rm --build tests
+#   docker compose -f docker/backend/docker-compose.test.yml down
+#
+# Extra pytest arguments: ... run --rm tests python -m pytest tests/ui -x
+#
+# Like docker-services-cli (used by run-tests.sh), the suite expects every
+# service on localhost: several settings of the test app (session store,
+# Celery result backend, rate limiter) keep their localhost defaults. All
+# services therefore share the network namespace of the "db" container, and
+# nothing is published on the host.
+
+name: invenio-rdm-test
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: invenio
+      POSTGRES_DB: invenio
+      # Ephemeral, unpublished test database only: no password.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U invenio -d invenio"]
+      interval: 5s
+      retries: 20
+
+  cache:
+    image: redis:7-alpine
+    network_mode: service:db
+    depends_on: [db]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+
+  mq:
+    image: rabbitmq:3.13-alpine
+    network_mode: service:db
+    depends_on: [db]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      retries: 20
+
+  search:
+    image: opensearchproject/opensearch:2.19.3
+    network_mode: service:db
+    depends_on: [db]
+    environment:
+      discovery.type: single-node
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+    ulimits:
+      nofile:
+        soft: ${OPENSEARCH_NOFILE:-65536}
+        hard: ${OPENSEARCH_NOFILE:-65536}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' >/dev/null"]
+      interval: 10s
+      retries: 30
+
+  tests:
+    image: invenio-rdm-backend:test
+    build:
+      context: ../..
+      dockerfile: docker/backend/Dockerfile
+      target: test
+    network_mode: service:db
+    environment:
+      SQLALCHEMY_DATABASE_URI: postgresql+psycopg2://invenio@localhost:5432/invenio
+      SEARCH_HOSTS: "[{'host': 'localhost', 'port': 9200}]"
+      CACHE_REDIS_URL: redis://localhost:6379/0
+      BROKER_URL: amqp://guest:guest@localhost:5672//
+    depends_on:
+      db: {condition: service_healthy}
+      cache: {condition: service_healthy}
+      mq: {condition: service_healthy}
+      search: {condition: service_healthy}

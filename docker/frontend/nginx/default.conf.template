@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: MIT
+#
+# Reverse proxy: the single public entry point of InvenioRDM.
+#   /        -> UI application (frontend container, server-rendered pages + /static)
+#   /api     -> REST API (backend container)
+# Both upstreams are resolved lazily through Docker's DNS, so the proxy starts
+# even when the backend stack is started later (independent deployments).
+# Variables ${UI_UPSTREAM} and ${API_UPSTREAM} are filled in by the nginx image
+# from the container environment at start-up.
+
+resolver 127.0.0.11 valid=10s ipv6=off;
+
+map $http_x_forwarded_proto $forwarded_proto {
+  default $http_x_forwarded_proto;
+  ""      $scheme;
+}
+
+server {
+  listen 80 default_server;
+  server_name _;
+  charset utf-8;
+  keepalive_timeout 5;
+
+  client_max_body_size ${CLIENT_MAX_BODY_SIZE};
+  proxy_http_version 1.1;
+  proxy_request_buffering off;
+  proxy_buffering off;
+  proxy_read_timeout 300s;
+
+  proxy_set_header Host $http_host;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Forwarded-Proto $forwarded_proto;
+  proxy_set_header X-Request-ID $request_id;
+  # Never leak internal tracing headers to clients.
+  proxy_hide_header X-Session-ID;
+  proxy_hide_header X-User-ID;
+  add_header X-Request-ID $request_id always;
+
+  location = /nginx-health {
+    access_log off;
+    return 200 "OK\n";
+  }
+
+  location /api {
+    set $api_upstream http://${API_UPSTREAM};
+    proxy_pass $api_upstream;
+  }
+
+  location / {
+    set $ui_upstream http://${UI_UPSTREAM};
+    proxy_pass $ui_upstream;
+  }
+}

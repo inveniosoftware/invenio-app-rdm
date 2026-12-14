@@ -1,15 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Keep the build context small and free of local state and secrets.
 .git
-*.gitignore
-
-*.mo
-*.pyc
-*.swp
-*.swo
-*.~
-
-.dockerignore
-Dockerfile
-docker-compose.yml
-docker-compose-dev.yml
-
-Procfile*
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/*.mo
+.venv
+venv
+build
+dist
+*.egg-info
+htmlcov
+.coverage*
+.pytest_cache
+docs

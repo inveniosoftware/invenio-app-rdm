@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+#
+# Complete InvenioRDM environment: backend stack + frontend stack.
+#
+#   python3 docker/scripts/create-env.py         # once: creates the two .env files
+#   docker compose up -d --build
+#   open http://localhost:8080
+#
+# This file only composes the two component stacks; each one stays runnable on
+# its own (see docs/DOCKER_DEPLOYMENT.md). Environment files are external and
+# git-ignored: docker/backend/.env and docker/frontend/.env.
+
+name: invenio-rdm
+
+include:
+  - path: docker/backend/docker-compose.yml
+    env_file: docker/backend/.env
+  - path: docker/frontend/docker-compose.yml
+    env_file: docker/frontend/.env

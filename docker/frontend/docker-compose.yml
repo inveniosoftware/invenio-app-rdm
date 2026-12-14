@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: MIT
+#
+# Frontend stack: UI application + reverse proxy (public entry point).
+#
+# Standalone usage (from the repository root), after the backend stack runs:
+#   cp docker/frontend/.env.example docker/frontend/.env
+#   docker compose -f docker/frontend/docker-compose.yml up -d --build
+#   open http://localhost:8080
+#
+# The UI container needs the platform services of the backend stack
+# (PostgreSQL, OpenSearch, Redis, RabbitMQ, file storage): it joins the shared
+# "invenio-rdm" network and reads docker/backend/.env for their addresses and
+# credentials. The proxy routes /api to the backend "api" service and starts
+# even if the backend is not up yet (upstreams are resolved per request).
+
+name: invenio-rdm
+
+services:
+  ui:
+    image: ${FRONTEND_IMAGE:-invenio-rdm-frontend:latest}
+    build:
+      context: ../..
+      dockerfile: docker/frontend/Dockerfile
+      target: runtime
+    command: ["ui"]
+    restart: unless-stopped
+    env_file:
+      - path: ../backend/.env
+        required: true
+      - path: .env
+        required: true
+    volumes:
+      # Same volume as the backend: the UI streams file downloads and previews.
+      - files_data:/opt/invenio/var/instance/data
+    networks: [rdm]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:5000/ping"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+
+  proxy:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    environment:
+      UI_UPSTREAM: ${UI_UPSTREAM:-ui:5000}
+      API_UPSTREAM: ${API_UPSTREAM:-api:5000}
+      CLIENT_MAX_BODY_SIZE: ${CLIENT_MAX_BODY_SIZE:-100m}
+      NGINX_ENVSUBST_FILTER: "^(UI_UPSTREAM|API_UPSTREAM|CLIENT_MAX_BODY_SIZE)$$"
+    volumes:
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+    ports:
+      - "${HTTP_BIND:-0.0.0.0}:${HTTP_PORT:-8080}:80"
+    depends_on:
+      ui: {condition: service_healthy}
+    networks: [rdm]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/nginx-health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  files_data:
+
+networks:
+  rdm:
+    name: invenio-rdm

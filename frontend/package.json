@@ -1,0 +1,16 @@
+{
+  "name": "invenio-rdm-frontend-tests",
+  "private": true,
+  "description": "Unit and API-contract tests for the InvenioRDM frontend sources (invenio_app_rdm/theme/assets). Runtime dependencies are not declared here: they are assembled by `invenio webpack` from all installed Invenio packages (see invenio_app_rdm/theme/webpack.py).",
+  "license": "MIT",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/preset-react": "^7.26.0",
+    "babel-jest": "^29.7.0",
+    "jest": "^29.7.0"
+  }
+}

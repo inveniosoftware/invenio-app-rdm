@@ -1,0 +1,183 @@
+# SPDX-License-Identifier: MIT
+#
+# Backend stack: platform services + REST API + Celery worker + Celery beat.
+#
+# Standalone usage (from the repository root):
+#   cp docker/backend/.env.example docker/backend/.env   # then edit secrets
+#   docker compose -f docker/backend/docker-compose.yml up -d --build
+#   curl http://localhost:5001/api/records
+#
+# The project name and the network name are fixed ("invenio-rdm") so that the
+# frontend stack (docker/frontend/docker-compose.yml) can join this stack when
+# started separately, and so that the root docker-compose.yml can include both.
+
+name: invenio-rdm
+
+x-backend-app: &backend-app
+  image: ${BACKEND_IMAGE:-invenio-rdm-backend:latest}
+  build:
+    context: ../..
+    dockerfile: docker/backend/Dockerfile
+    target: runtime
+  env_file:
+    - path: .env
+      required: true
+  restart: unless-stopped
+  networks: [rdm]
+  volumes:
+    - files_data:/opt/invenio/var/instance/data
+
+services:
+  # -------------------------------------------------------------------------
+  # Platform services
+  # -------------------------------------------------------------------------
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-invenio}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in docker/backend/.env}
+      POSTGRES_DB: ${POSTGRES_DB:-invenio}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks: [rdm]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    command: ["sh", "-c", "exec redis-server --appendonly yes $${REDIS_PASSWORD:+--requirepass \"$$REDIS_PASSWORD\"}"]
+    volumes:
+      - cache_data:/data
+    networks: [rdm]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning $${REDIS_PASSWORD:+-a \"$$REDIS_PASSWORD\"} ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mq:
+    image: rabbitmq:3.13-alpine
+    # RabbitMQ keys its data directory on the host name: keep it fixed.
+    hostname: mq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-invenio}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?RABBITMQ_DEFAULT_PASS must be set in docker/backend/.env}
+    volumes:
+      - mq_data:/var/lib/rabbitmq
+    networks: [rdm]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+  search:
+    image: opensearchproject/opensearch:2.19.3
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      bootstrap.memory_lock: ${OPENSEARCH_MEMORY_LOCK:-true}
+      OPENSEARCH_JAVA_OPTS: ${OPENSEARCH_JAVA_OPTS:--Xms512m -Xmx512m}
+      # Development only: production must enable the security plugin (TLS + auth).
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: ${OPENSEARCH_DISABLE_SECURITY:-true}
+    # Production values. Hosts that forbid raising limits (some CI sandboxes)
+    # can lower them in .env; see docs/DOCKER_DEPLOYMENT.md.
+    ulimits:
+      memlock:
+        soft: ${OPENSEARCH_MEMLOCK:--1}
+        hard: ${OPENSEARCH_MEMLOCK:--1}
+      nofile:
+        soft: ${OPENSEARCH_NOFILE:-65536}
+        hard: ${OPENSEARCH_NOFILE:-65536}
+    volumes:
+      - search_data:/usr/share/opensearch/data
+    networks: [rdm]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' >/dev/null"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+
+  # -------------------------------------------------------------------------
+  # Application processes (one image, several roles)
+  # -------------------------------------------------------------------------
+  init:
+    <<: *backend-app
+    command: ["init"]
+    restart: "no"
+    depends_on:
+      db: {condition: service_healthy}
+      cache: {condition: service_healthy}
+      mq: {condition: service_healthy}
+      search: {condition: service_healthy}
+
+  api:
+    <<: *backend-app
+    command: ["api"]
+    ports:
+      - "${API_BIND:-127.0.0.1}:${API_PORT:-5001}:5000"
+    depends_on:
+      init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:5000/api/ping"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+
+  worker:
+    <<: *backend-app
+    command: ["worker"]
+    depends_on:
+      init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD-SHELL", "celery --app invenio_app.celery inspect ping --destination worker@$$HOSTNAME --timeout 10 | grep -q pong"]
+      interval: 60s
+      timeout: 45s
+      start_period: 90s
+      retries: 3
+
+  beat:
+    <<: *backend-app
+    command: ["beat"]
+    depends_on:
+      init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/celerybeat.pid && kill -0 $$(cat /tmp/celerybeat.pid)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+
+  # invenio-jobs scheduler: runs the jobs configured in Administration > Jobs.
+  scheduler:
+    <<: *backend-app
+    command: ["scheduler"]
+    depends_on:
+      init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/celery-scheduler.pid && kill -0 $$(cat /tmp/celery-scheduler.pid)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+
+volumes:
+  db_data:
+  cache_data:
+  mq_data:
+  search_data:
+  files_data:
+
+networks:
+  rdm:
+    name: invenio-rdm

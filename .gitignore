@@ -72,3 +72,12 @@ target/
 # node modules
 **/*/node_modules
 node_modules
+
+# Local environment files (secrets): only the .env.example templates are versioned
+.env
+**/.env
+!**/.env.example
+
+# Frontend test tooling
+frontend/node_modules
+.instance/

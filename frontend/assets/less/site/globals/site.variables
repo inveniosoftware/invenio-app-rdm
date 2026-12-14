@@ -1,0 +1,8 @@
+/*
+ * SPDX-License-Identifier: MIT
+ *
+ * Instance-level Semantic UI variable overrides (colours, fonts, spacing).
+ * QMIC branding (brand red, logo colours, typography) belongs here, not in
+ * the invenio_app_rdm package theme. Example:
+ *   @primaryColor: #d42021;
+ */
