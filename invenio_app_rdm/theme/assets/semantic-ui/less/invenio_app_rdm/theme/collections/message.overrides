@@ -38,19 +38,31 @@
   max-width: 25em;
 }
 
+#rdm-deposit-form > .ui.grid > .column:not(.deposit-sidebar) {
+  position: relative;
+  z-index: 1000;
+  container-type: inline-size;
+}
+
 .suggestions-outlet {
+  position: relative;
+  z-index: 1000;
   margin: 1.5rem 0 1rem;
 }
 
 .ui.message.suggestions-message {
+  position: relative;
+  z-index: 1000;
   margin: 0;
   padding: 1rem;
-  width: fit-content;
+  width: max-content;
+  max-width: 100cqi;
 
   &::after{
     content: "";
     position: absolute;
     top: -10px;
+    left: 1rem;
     width: 20px;
     height: 20px;
     background-color: #a9d5de;
@@ -62,6 +74,7 @@
     content: "";
     position: absolute;
     top: -8px;
+    left: 1rem;
     width: 20px;
     height: 20px;
     background-color: #f8ffff;
@@ -90,17 +103,19 @@
   .suggestions-list > li {
     display: flex;
     align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
   }
   .suggestions-list {
     gap: 5px;
     display: flex;
     flex-direction: column;
+    padding-left: 0;
   }
 
   .suggestions-value {
     flex: 1 1 auto;
-    min-width: 200px;
-    margin-right: 1rem;
+    min-width: 0;
   }
 
   .suggestions-value span {
@@ -111,9 +126,5 @@
   .suggestions-actions {
     margin-left: auto;
     min-width: max-content;
-  }
-
-  .suggestions-list {
-    padding-left: 0;
   }
 }
