@@ -5,7 +5,7 @@
 
 """Request views module."""
 
-from flask import current_app, g, redirect, render_template, request
+from flask import abort, current_app, g, redirect, render_template, request
 from flask_login import current_user, login_required
 from invenio_base import invenio_url_for
 from invenio_checks.api import ChecksAPI
@@ -211,6 +211,11 @@ def user_dashboard_request_view(request, **kwargs):
         ["action_accept", "lock_request", "create_comment", "reply_comment"]
     )
 
+    if request_type == "ownership-transfer" and not has_record_topic:
+        # Ownership transfer requests are records-only; legacy community
+        # requests have no user-dashboard view.
+        abort(404)
+
     if has_record_topic:
         # Submission or inclusion request
         topic = _resolve_topic_record(request)
@@ -305,6 +310,11 @@ def community_dashboard_request_view(request, community, community_ui, **kwargs)
     )["avatar"]
 
     request_type = request["type"]
+
+    if request_type == "ownership-transfer":
+        # Ownership transfer requests are records-only and have no community
+        # dashboard view.
+        abort(404)
 
     is_draft_submission = request_type == CommunitySubmission.type_id
     is_record_inclusion = request_type == CommunityInclusion.type_id

@@ -119,6 +119,35 @@ def get_existing_deletion_request(record_id):
         return list(existing_requests)[0]["links"]["self_html"]
 
 
+def evaluate_ownership_transfer(record: RDMRecord, identity):
+    """Evaluate whether the record ownership can be transferred by identity."""
+    from invenio_rdm_records.requests.ownership_transfer import (
+        get_open_request_link,
+    )
+
+    enabled = current_app.config.get("RDM_OWNERSHIP_TRANSFER_ENABLED", False)
+    try:
+        owner_id = record.parent.access.owned_by.owner_id
+    except Exception:
+        owner_id = None
+    identity_id = getattr(identity, "id", None)
+    is_owner = (
+        enabled
+        and owner_id is not None
+        and identity_id is not None
+        and str(owner_id) == str(identity_id)
+    )
+    ownership_transfer = {
+        "enabled": enabled,
+        "valid_user": bool(is_owner),
+        "allowed": bool(is_owner),
+    }
+    ownership_transfer["existing_request"] = (
+        get_open_request_link(record) if is_owner else None
+    )
+    return ownership_transfer
+
+
 def evaluate_record_deletion(record: RDMRecord, identity):
     """Evaluate whether a given record can be deleted by an identity."""
     rec_del = RDMRecordDeletionPolicy().evaluate(identity, record)

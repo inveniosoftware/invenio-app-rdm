@@ -38,6 +38,7 @@ export class RecordManagement extends Component {
       groupsEnabled,
       recordDeletion = DEFAULT_RECORD_DELETION,
       recordDeletionOptions,
+      ownershipTransfer = {},
       auditLogsEnabled = false,
       allowExternalDoiVersions = true,
     } = this.props;
@@ -57,6 +58,7 @@ export class RecordManagement extends Component {
             permissions={permissions}
             recordDeletion={recordDeletion}
             recordDeletionOptions={recordDeletionOptions}
+            ownershipTransfer={ownershipTransfer}
             auditLogsEnabled={auditLogsEnabled}
           />
         </Grid.Column>
@@ -134,6 +136,7 @@ RecordManagement.propTypes = {
   recordOwnerID: PropTypes.string.isRequired,
   recordDeletion: PropTypes.object,
   recordDeletionOptions: PropTypes.array.isRequired,
+  ownershipTransfer: PropTypes.object,
   auditLogsEnabled: PropTypes.bool,
   allowExternalDoiVersions: PropTypes.bool,
 };

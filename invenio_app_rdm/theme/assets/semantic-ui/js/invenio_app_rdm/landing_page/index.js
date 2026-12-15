@@ -41,6 +41,9 @@ function renderRecordManagement(element) {
         recordDeletionOptions={JSON.parse(
           recordManagementAppDiv.dataset.recordDeletionOptions
         )}
+        ownershipTransfer={JSON.parse(
+          recordManagementAppDiv.dataset.ownershipTransfer || "{}"
+        )}
         auditLogsEnabled={JSON.parse(recordManagementAppDiv.dataset.auditLogsEnabled)}
         allowExternalDoiVersions={JSON.parse(
           recordManagementAppDiv.dataset.allowExternalDoiVersions
