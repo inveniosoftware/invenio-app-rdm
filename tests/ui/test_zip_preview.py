@@ -1,4 +1,5 @@
 # SPDX-FileCopyrightText: 2026 KTH Royal Institute of Technology.
+# SPDX-FileCopyrightText: 2026 Terry
 # SPDX-License-Identifier: MIT
 
 """Tests for ZIP preview validation errors and listing limits."""
