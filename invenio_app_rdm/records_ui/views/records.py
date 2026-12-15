@@ -492,8 +492,18 @@ def record_container_item_preview(
 
     # Go through all previewers to find the first one that can preview the file
     for plugin in current_previewer.iter_container_item_previewers():
-        if plugin.can_preview(fileobj):
-            return plugin.preview(fileobj)
+        try:
+            if plugin.can_preview(fileobj):
+                return plugin.preview(fileobj)
+        except NotImplementedError as exc:
+            current_app.logger.info(
+                "Container item preview rejected for record %s, file %s, path %s: %s",
+                pid_value,
+                filename,
+                path,
+                exc,
+            )
+            return default_previewer.preview(fileobj)
 
     return default_previewer.preview(fileobj)
 

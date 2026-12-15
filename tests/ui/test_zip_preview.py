@@ -9,11 +9,14 @@ from unittest.mock import MagicMock
 from zipfile import ZipFile
 
 import pytest
-from flask import url_for
+from flask import g, url_for
 from invenio_access.permissions import system_identity
 from invenio_records_resources.services.errors import ContainerNotAllowedError
+from werkzeug.exceptions import HTTPException
 
 from invenio_app_rdm.records_ui.previewer import previewable_zip
+from invenio_app_rdm.records_ui.views.decorators import pass_container_item
+from invenio_app_rdm.records_ui.views.records import record_container_item_preview
 
 
 @pytest.fixture()
@@ -121,3 +124,117 @@ def test_zip_preview_rejection(
     assert reason not in html
     for detail in (draft.id, "archive.zip", f"draft={is_draft}", reason):
         assert detail in logs[0].getMessage()
+
+
+def test_container_item_download_unsupported_compression(base_app, monkeypatch):
+    """A member with unsupported compression answers 422 instead of a 500."""
+    file_service = MagicMock()
+    file_service.extract_container_item.side_effect = NotImplementedError(
+        "That compression method is not supported"
+    )
+    registry = MagicMock()
+    registry.get.return_value = file_service
+    monkeypatch.setattr(
+        "invenio_app_rdm.records_ui.views.decorators.current_service_registry",
+        registry,
+    )
+
+    @pass_container_item()
+    def view(container_item=None, **kwargs):
+        return container_item
+
+    with base_app.test_request_context():
+        g.identity = system_identity
+        with pytest.raises(HTTPException) as excinfo:
+            view(pid_value="recid", filename="archive.zip", path="data.bin")
+    assert excinfo.value.code == 422
+
+
+def test_container_item_preview_unsupported_compression(base_app, monkeypatch):
+    """Preview falls back to the default previewer on unsupported compression."""
+    plugin = MagicMock()
+    plugin.can_preview.return_value = True
+    plugin.preview.side_effect = NotImplementedError(
+        "That compression method is not supported"
+    )
+    previewer = MagicMock()
+    previewer.iter_container_item_previewers.side_effect = lambda: iter([plugin])
+    default = MagicMock()
+    default.preview.return_value = "default-preview"
+    monkeypatch.setattr(
+        "invenio_app_rdm.records_ui.views.records.current_previewer", previewer
+    )
+    monkeypatch.setattr(
+        "invenio_app_rdm.records_ui.views.records.default_previewer", default
+    )
+
+    file_metadata = MagicMock()
+    file_metadata.data = {"key": "archive.zip", "size": 10, "bucket_id": "bucket"}
+    record = MagicMock()
+
+    view = record_container_item_preview.__wrapped__.__wrapped__
+    with base_app.test_request_context():
+        result = view(
+            pid_value="recid",
+            record=record,
+            file_metadata=file_metadata,
+            filename="archive.zip",
+            path="data.bin",
+        )
+    assert result == "default-preview"
+
+
+def test_container_item_preview_can_preview_unsupported_compression(
+    base_app, monkeypatch
+):
+    """A previewer whose can_preview cannot open the member falls back."""
+    plugin = MagicMock()
+    plugin.can_preview.side_effect = NotImplementedError(
+        "That compression method is not supported"
+    )
+    previewer = MagicMock()
+    previewer.iter_container_item_previewers.side_effect = lambda: iter([plugin])
+    default = MagicMock()
+    default.preview.return_value = "default-preview"
+    monkeypatch.setattr(
+        "invenio_app_rdm.records_ui.views.records.current_previewer", previewer
+    )
+    monkeypatch.setattr(
+        "invenio_app_rdm.records_ui.views.records.default_previewer", default
+    )
+
+    file_metadata = MagicMock()
+    file_metadata.data = {"key": "archive.zip", "size": 10, "bucket_id": "bucket"}
+    record = MagicMock()
+
+    view = record_container_item_preview.__wrapped__.__wrapped__
+    with base_app.test_request_context():
+        result = view(
+            pid_value="recid",
+            record=record,
+            file_metadata=file_metadata,
+            filename="archive.zip",
+            path="data.bin",
+        )
+    assert result == "default-preview"
+
+
+def test_container_item_view_not_implemented_propagates(base_app, monkeypatch):
+    """NotImplementedError from the view itself is not turned into a 422."""
+    file_service = MagicMock()
+    file_service.extract_container_item.return_value = "item"
+    registry = MagicMock()
+    registry.get.return_value = file_service
+    monkeypatch.setattr(
+        "invenio_app_rdm.records_ui.views.decorators.current_service_registry",
+        registry,
+    )
+
+    @pass_container_item()
+    def view(container_item=None, **kwargs):
+        raise NotImplementedError("view bug")
+
+    with base_app.test_request_context():
+        g.identity = system_identity
+        with pytest.raises(NotImplementedError, match="view bug"):
+            view(pid_value="recid", filename="archive.zip", path="data.bin")
