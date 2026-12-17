@@ -10,8 +10,10 @@ import PropTypes from "prop-types";
 import Overridable from "react-overridable";
 import UserBlockForm from "../administration/users/UserBlockForm";
 import { RecordDeletion } from "../components/RecordDeletion";
+import { OwnershipTransfer } from "../components/OwnershipTransfer";
 
 const manageMenuItemsDefaultPropRecordDeletion = {};
+const manageMenuItemsDefaultPropOwnershipTransfer = {};
 
 /**
  * The items of the record "Manage" dropdown menu.
@@ -26,13 +28,31 @@ export const ManageMenuItems = ({
   permissions,
   recordDeletion = manageMenuItemsDefaultPropRecordDeletion,
   recordDeletionOptions,
+  ownershipTransfer = manageMenuItemsDefaultPropOwnershipTransfer,
   auditLogsEnabled = false,
 }) => {
+  const showOwnershipTransfer =
+    ownershipTransfer?.enabled && ownershipTransfer?.valid_user;
   const recordStatus = record.deletion_status.status;
   const recordOwner = record?.expanded?.parent?.access?.owned_by;
 
   return (
     <>
+      {showOwnershipTransfer && (
+        <>
+          <Dropdown.Item>
+            <OwnershipTransfer
+              record={record}
+              ownershipTransfer={ownershipTransfer}
+              disabled={!ownershipTransfer["allowed"]}
+            />
+          </Dropdown.Item>
+
+          {(recordDeletion["valid_user"] || permissions?.can_moderate) && (
+            <Dropdown.Divider />
+          )}
+        </>
+      )}
       {recordDeletion["valid_user"] && (
         <>
           <Dropdown.Item>
@@ -91,6 +111,7 @@ ManageMenuItems.propTypes = {
   permissions: PropTypes.object.isRequired,
   recordDeletion: PropTypes.object,
   recordDeletionOptions: PropTypes.array,
+  ownershipTransfer: PropTypes.object,
   auditLogsEnabled: PropTypes.bool,
 };
 

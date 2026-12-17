@@ -64,6 +64,7 @@ from invenio_rdm_records.notifications.builders import (
     GuestAccessRequestSubmitNotificationBuilder,
     GuestAccessRequestSubmittedNotificationBuilder,
     GuestAccessRequestTokenCreateNotificationBuilder,
+    OwnershipTransferSubmitNotificationBuilder,
     RecordDeletionAcceptNotificationBuilder,
     RecordDeletionDeclineNotificationBuilder,
     UserAccessRequestAcceptNotificationBuilder,
@@ -1496,6 +1497,8 @@ NOTIFICATIONS_BUILDERS = {
     # Record deletion
     RecordDeletionAcceptNotificationBuilder.type: RecordDeletionAcceptNotificationBuilder,
     RecordDeletionDeclineNotificationBuilder.type: RecordDeletionDeclineNotificationBuilder,
+    # Ownership transfer
+    OwnershipTransferSubmitNotificationBuilder.type: OwnershipTransferSubmitNotificationBuilder,
 }
 """Notification builders."""
 

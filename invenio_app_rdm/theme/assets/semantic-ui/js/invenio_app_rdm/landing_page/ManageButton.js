@@ -10,6 +10,7 @@ import ManageMenuItems from "./ManageMenuItems";
 
 const manageButtonDefaultPropRecordDeletion = {};
 const manageButtonDefaultPropRecordDeletionOptions = [];
+const manageButtonDefaultPropOwnershipTransfer = {};
 const manageButtonDefaultPropUiProps = {};
 export const ManageButton = ({
   record,
@@ -17,10 +18,19 @@ export const ManageButton = ({
   permissions,
   recordDeletion = manageButtonDefaultPropRecordDeletion,
   recordDeletionOptions = manageButtonDefaultPropRecordDeletionOptions,
+  ownershipTransfer = manageButtonDefaultPropOwnershipTransfer,
   uiProps = manageButtonDefaultPropUiProps,
   auditLogsEnabled = false,
 }) => {
-  if (!(recordDeletion["valid_user"] || permissions?.can_moderate)) {
+  const showOwnershipTransfer =
+    ownershipTransfer?.enabled && ownershipTransfer?.valid_user;
+  if (
+    !(
+      recordDeletion["valid_user"] ||
+      showOwnershipTransfer ||
+      permissions?.can_moderate
+    )
+  ) {
     return null;
   }
   return (
@@ -41,6 +51,7 @@ export const ManageButton = ({
           permissions={permissions}
           recordDeletion={recordDeletion}
           recordDeletionOptions={recordDeletionOptions}
+          ownershipTransfer={ownershipTransfer}
           auditLogsEnabled={auditLogsEnabled}
         />
       </Dropdown.Menu>
@@ -54,6 +65,7 @@ ManageButton.propTypes = {
   recordOwnerID: PropTypes.string,
   recordDeletion: PropTypes.object,
   recordDeletionOptions: PropTypes.array,
+  ownershipTransfer: PropTypes.object,
   uiProps: PropTypes.object,
   auditLogsEnabled: PropTypes.bool,
 };

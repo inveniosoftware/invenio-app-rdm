@@ -23,6 +23,7 @@
             data-record-deletion='{{ {} | tojson }}'
             data-record-deletion-options='{{ [] | tojson }}'
          {% endif %}
+         data-ownership-transfer='{{ (ownership_transfer or {}) | tojson }}'
          data-audit-logs-enabled='{{ config.AUDIT_LOGS_ENABLED | tojson }}'
          {% if config.RDM_DETAIL_SIDE_BAR_MANAGE_ATTRIBUTES_EXTENSION_TEMPLATE %}
           {% include config.RDM_DETAIL_SIDE_BAR_MANAGE_ATTRIBUTES_EXTENSION_TEMPLATE %}

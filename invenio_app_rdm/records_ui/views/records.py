@@ -43,7 +43,11 @@ from invenio_app_rdm.records_ui.previewer.iiif_simple import (
     previewable_extensions as image_extensions,
 )
 
-from ..utils import evaluate_record_deletion, get_external_resources
+from ..utils import (
+    evaluate_ownership_transfer,
+    evaluate_record_deletion,
+    get_external_resources,
+)
 from .decorators import (
     add_signposting_content_resources,
     add_signposting_landing_page,
@@ -267,6 +271,7 @@ def record_detail(
         record_ui["files"]["default_preview"] = preview_file
 
     record_deletion = evaluate_record_deletion(record._record, g.identity)
+    ownership_transfer = evaluate_ownership_transfer(record._record, g.identity)
 
     # The deletion options are only needed if the user is allowed to delete the given record.
     record_deletion_options = (
@@ -398,6 +403,7 @@ def record_detail(
         user_avatar=avatar,
         record_deletion=record_deletion,
         record_deletion_options=record_deletion_options,
+        ownership_transfer=ownership_transfer,
     )
 
 
