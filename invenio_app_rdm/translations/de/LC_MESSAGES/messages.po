@@ -1,164 +1,259 @@
 # Translations template for invenio-app-rdm.
-# Copyright (C) 2025 CERN
+# Copyright (C) 2026 CERN
 # This file is distributed under the same license as the invenio-app-rdm
 # project.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 # 
 # Translators:
-# Mojib Wali <mojib.wali@tugraz.at>, 2022
-# Alizee Pace <alizee.pace@gmail.com>, 2024
 # David Eckhard <dabombeeer@gmail.com>, 2024
-# c960a0736ea0fb7507bb1c3555e7d33f_88b575f <3cef15c38ce2563e884ec389656c9161_1006830>, 2024
-# Hermann Schranzhofer <hermann.schranzhofer@tugraz.at>, 2024
-# Frank Berkemeier, 2024
 # Tibor Simko <tibor.simko@cern.ch>, 2025
 # Alexander Gruber <alexander.gruber@tugraz.at>, 2025
 # Zacharias Zacharodimos <zacharias.zacharodimos@cern.ch>, 2025
-# Sarah Wiechers, 2025
-# Adienne Karsten-Welker, 2025
+# Frank Berkemeier, 2026
+# Hermann Schranzhofer <hermann.schranzhofer@tugraz.at>, 2026
+# Mojib Wali <mojib.wali@tugraz.at>, 2026
+# c960a0736ea0fb7507bb1c3555e7d33f_88b575f <3cef15c38ce2563e884ec389656c9161_1006830>, 2026
+# Alizee Pace <alizee.pace@gmail.com>, 2026
+# Sarah Wiechers, 2026
+# Adienne Karsten-Welker, 2026
 # 
-#, fuzzy
+
 msgid ""
 msgstr ""
-"Project-Id-Version: invenio-app-rdm 12.0.15\n"
+"Project-Id-Version: invenio-app-rdm 14.0.0rc2\n"
 "Report-Msgid-Bugs-To: info@inveniosoftware.org\n"
-"POT-Creation-Date: 2025-03-27 16:30+0000\n"
+"POT-Creation-Date: 2026-06-22 20:53+0000\n"
 "PO-Revision-Date: 2020-07-07 14:12+0000\n"
-"Last-Translator: Adienne Karsten-Welker, 2025\n"
+"Last-Translator: Adienne Karsten-Welker, 2026\n"
 "Language-Team: German (https://app.transifex.com/inveniosoftware/teams/23537/de/)\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.17.0\n"
+"Generated-By: Babel 2.18.0\n"
 "Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: invenio_app_rdm/config.py:219
+#: invenio_app_rdm/config.py:285
 msgid "The turn-key research data management repository"
 msgstr "Das schlüsselfertige Forschungsdaten-Repositorium"
 
-#: invenio_app_rdm/config.py:258
+#: invenio_app_rdm/config.py:324
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/site_footer.html:16
 msgid "InvenioRDM"
 msgstr "InvenioRDM"
 
-#: invenio_app_rdm/config.py:353
+#: invenio_app_rdm/config.py:413
 msgid "Welcome to Invenio App RDM!"
 msgstr "Willkommen bei der Invenio App RDM!"
 
-#: invenio_app_rdm/config.py:750
+#: invenio_app_rdm/config.py:825
 msgid "JSON"
 msgstr "JSON"
 
-#: invenio_app_rdm/config.py:757
+#: invenio_app_rdm/config.py:832
 msgid "JSON-LD"
 msgstr "JSON-LD"
 
-#: invenio_app_rdm/config.py:765
+#: invenio_app_rdm/config.py:840
 msgid "CSL"
 msgstr "CSL"
 
-#: invenio_app_rdm/config.py:772
+#: invenio_app_rdm/config.py:847
 msgid "DataCite JSON"
 msgstr "DataCite JSON"
 
-#: invenio_app_rdm/config.py:781
+#: invenio_app_rdm/config.py:856
 msgid "DataCite XML"
 msgstr "DataCite XML"
 
-#: invenio_app_rdm/config.py:790
+#: invenio_app_rdm/config.py:865
 msgid "Dublin Core XML"
 msgstr "Dublin Core XML"
 
-#: invenio_app_rdm/config.py:799
+#: invenio_app_rdm/config.py:874
 msgid "MARCXML"
 msgstr "MARCXML"
 
-#: invenio_app_rdm/config.py:806
+#: invenio_app_rdm/config.py:881
 msgid "BibTeX"
 msgstr "BibTeX"
 
-#: invenio_app_rdm/config.py:813
+#: invenio_app_rdm/config.py:888
 msgid "GeoJSON"
 msgstr "GeoJSON"
 
-#: invenio_app_rdm/config.py:820
+#: invenio_app_rdm/config.py:895
 msgid "DCAT"
 msgstr "DCAT"
 
-#: invenio_app_rdm/config.py:827
+#: invenio_app_rdm/config.py:902
 msgid "Codemeta"
 msgstr "Codemeta"
 
-#: invenio_app_rdm/config.py:834
+#: invenio_app_rdm/config.py:909
 msgid "Citation File Format"
 msgstr "Format der Zitations-Datei"
 
-#: invenio_app_rdm/config.py:996
+#: invenio_app_rdm/config.py:916
+msgid "Data Package JSON"
+msgstr "Datenpaket-JSON"
+
+#: invenio_app_rdm/config.py:1039
+msgid "Files integrity report"
+msgstr "Bericht zur Dateiintegritätsprüfung"
+
+#: invenio_app_rdm/config.py:1125
 msgid "APA"
 msgstr "APA"
 
-#: invenio_app_rdm/config.py:997
+#: invenio_app_rdm/config.py:1126
 msgid "Harvard"
 msgstr "Harvard"
 
-#: invenio_app_rdm/config.py:998
+#: invenio_app_rdm/config.py:1127
 msgid "MLA"
 msgstr "MLA"
 
-#: invenio_app_rdm/config.py:999
+#: invenio_app_rdm/config.py:1128
 msgid "Vancouver"
 msgstr "Vancouver"
 
-#: invenio_app_rdm/config.py:1000
+#: invenio_app_rdm/config.py:1129
 msgid "Chicago"
 msgstr "Chicago"
 
-#: invenio_app_rdm/config.py:1001
+#: invenio_app_rdm/config.py:1130
 msgid "IEEE"
 msgstr "IEEE"
 
-#: invenio_app_rdm/ext.py:57
+#: invenio_app_rdm/communities_ui/templates/semantic-ui/invenio_communities/details/browse/index.html:41
+#: invenio_app_rdm/config.py:1547
+msgid "Subcommunities"
+msgstr "Subcommunities"
+
+#: invenio_app_rdm/config.py:1572
+msgid "Best match"
+msgstr "Beste Übereinstimmung"
+
+#: invenio_app_rdm/config.py:1576
+msgid "Newest"
+msgstr "Neuester"
+
+#: invenio_app_rdm/config.py:1580
+msgid "Oldest"
+msgstr "Ältester"
+
+#: invenio_app_rdm/config.py:1584
+msgid "Newest activity"
+msgstr "Neueste Aktivität"
+
+#: invenio_app_rdm/config.py:1588
+msgid "Oldest activity"
+msgstr "Älteste Aktivität"
+
+#: invenio_app_rdm/ext.py:101
 msgid "My dashboard"
 msgstr "Meine Übersicht"
 
-#: invenio_app_rdm/ext.py:63
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/deposit.html:14
+#: invenio_app_rdm/ext.py:107
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/deposit.html:17
 #: invenio_app_rdm/users_ui/templates/semantic-ui/invenio_app_rdm/users/header.html:28
 msgid "New upload"
 msgstr "Neuer Eintrag"
 
-#: invenio_app_rdm/ext.py:77
+#: invenio_app_rdm/ext.py:121
 #: invenio_app_rdm/users_ui/templates/semantic-ui/invenio_app_rdm/users/uploads.html:8
 msgid "Uploads"
 msgstr "Einträge"
 
-#: invenio_app_rdm/ext.py:82
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/communities.html:15
+#: invenio_app_rdm/ext.py:126
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/communities.html:16
 #: invenio_app_rdm/users_ui/templates/semantic-ui/invenio_app_rdm/users/communities.html:8
 msgid "Communities"
 msgstr "Communitys"
 
-#: invenio_app_rdm/ext.py:87
+#: invenio_app_rdm/administration/moderation/requests.py:35
+#: invenio_app_rdm/administration/moderation/requests.py:36
+#: invenio_app_rdm/ext.py:131
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header.html:118
 #: invenio_app_rdm/theme/templates/themes/default/invenio_app_rdm/header.html:117
 #: invenio_app_rdm/users_ui/templates/semantic-ui/invenio_app_rdm/users/requests.html:8
 msgid "Requests"
 msgstr "Anfragen"
 
-#: invenio_app_rdm/ext.py:110
+#: invenio_app_rdm/ext.py:154
 msgid "Home"
 msgstr "Hauptseite"
 
-#: invenio_app_rdm/administration/records/records.py:26
-#: invenio_app_rdm/administration/records/records.py:27
-#: invenio_app_rdm/ext.py:118
+#: invenio_app_rdm/communities_ui/templates/semantic-ui/invenio_communities/collections/collection.html:38
+#: invenio_app_rdm/ext.py:162
+msgid "Browse"
+msgstr "Suchen"
+
+#: invenio_app_rdm/administration/records/records.py:28
+#: invenio_app_rdm/administration/records/records.py:29
+#: invenio_app_rdm/ext.py:170
 msgid "Records"
 msgstr "Einträge"
 
-#: invenio_app_rdm/ext.py:125
+#: invenio_app_rdm/ext.py:177
 msgid "Submit"
 msgstr "Absenden"
+
+#: invenio_app_rdm/ext.py:193
+#, python-format
+msgid "%(icon)s Profiler"
+msgstr "%(icon)s Profiler"
+
+#: invenio_app_rdm/administration/audit_logs/audit_logs.py:23
+#: invenio_app_rdm/administration/audit_logs/audit_logs.py:24
+msgid "Audit Logs"
+msgstr "Audit-Protokolle"
+
+#: invenio_app_rdm/administration/audit_logs/audit_logs.py:25
+msgid "Logs"
+msgstr "Protokolle"
+
+#: invenio_app_rdm/administration/audit_logs/audit_logs.py:39
+msgid "Resource"
+msgstr "Ressource"
+
+#: invenio_app_rdm/administration/audit_logs/audit_logs.py:44
+msgid "Resource ID"
+msgstr "Ressourcen-ID"
+
+#: invenio_app_rdm/administration/audit_logs/audit_logs.py:48
+msgid "Action"
+msgstr "Aktion"
+
+#: invenio_app_rdm/administration/audit_logs/audit_logs.py:52
+#: invenio_app_rdm/administration/user_moderation/user_moderation.py:46
+#: invenio_app_rdm/administration/user_moderation/user_moderation.py:169
+#: invenio_app_rdm/administration/users/users.py:26
+msgid "User"
+msgstr "Benutzer*in"
+
+#: invenio_app_rdm/administration/audit_logs/audit_logs.py:56
+#: invenio_app_rdm/administration/domains/domains.py:150
+#: invenio_app_rdm/administration/moderation/requests.py:55
+#: invenio_app_rdm/administration/records/records.py:44
+#: invenio_app_rdm/administration/records/records.py:129
+#: invenio_app_rdm/administration/roles/roles.py:66
+#: invenio_app_rdm/administration/roles/roles.py:84
+#: invenio_app_rdm/administration/user_moderation/user_moderation.py:173
+#: invenio_app_rdm/administration/users/users.py:30
+#: invenio_app_rdm/administration/users/users.py:52
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/technical_metadata.html:10
+msgid "Created"
+msgstr "Erstellt"
+
+#: invenio_app_rdm/administration/audit_logs/audit_logs.py:63
+msgid "View Log"
+msgstr "Log ansehen"
+
+#: invenio_app_rdm/administration/audit_logs/audit_logs.py:68
+msgid "View Changes"
+msgstr "Änderungen ansehen"
 
 #: invenio_app_rdm/administration/domains/domains.py:41
 #: invenio_app_rdm/administration/domains/domains.py:42
@@ -182,22 +277,23 @@ msgstr "TLD"
 #: invenio_app_rdm/administration/domains/domains.py:49
 #: invenio_app_rdm/administration/domains/domains.py:80
 #: invenio_app_rdm/administration/domains/domains.py:146
-#: invenio_app_rdm/administration/user_moderation/user_moderation.py:68
-#: invenio_app_rdm/administration/users/users.py:24
-#: invenio_app_rdm/administration/users/users.py:35
+#: invenio_app_rdm/administration/user_moderation/user_moderation.py:69
+#: invenio_app_rdm/administration/users/users.py:29
+#: invenio_app_rdm/administration/users/users.py:40
 #: invenio_app_rdm/theme/templates/themes/default/invenio_app_rdm/site_footer.html:28
 msgid "Status"
 msgstr "Status"
 
 #: invenio_app_rdm/administration/domains/domains.py:50
 #: invenio_app_rdm/administration/domains/domains.py:153
-#: invenio_app_rdm/administration/users/users.py:57
+#: invenio_app_rdm/administration/user_moderation/user_moderation.py:31
+#: invenio_app_rdm/administration/users/users.py:83
 msgid "Users"
 msgstr "Benutzer*innen"
 
 #: invenio_app_rdm/administration/domains/domains.py:51
 #: invenio_app_rdm/administration/domains/domains.py:154
-#: invenio_app_rdm/administration/users/users.py:37
+#: invenio_app_rdm/administration/users/users.py:42
 msgid "Active"
 msgstr "Aktiv"
 
@@ -248,7 +344,7 @@ msgstr "Eine Bezeichnung zur Kategorisierung der Domain."
 #: invenio_app_rdm/administration/domains/domains.py:107
 #: invenio_app_rdm/administration/domains/domains.py:148
 msgid "Flagged"
-msgstr "Gesperrt"
+msgstr "Markiert"
 
 #: invenio_app_rdm/administration/domains/domains.py:109
 msgid "Used by automatic processes to flag the domain as requiring review."
@@ -281,19 +377,10 @@ msgstr "Domain-Details"
 msgid "Top-level domain"
 msgstr "Top-Level-Domain"
 
-#: invenio_app_rdm/administration/domains/domains.py:150
-#: invenio_app_rdm/administration/records/records.py:41
-#: invenio_app_rdm/administration/records/records.py:120
-#: invenio_app_rdm/administration/user_moderation/user_moderation.py:172
-#: invenio_app_rdm/administration/users/users.py:25
-#: invenio_app_rdm/administration/users/users.py:41
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/technical_metadata.html:10
-msgid "Created"
-msgstr "Erstellt"
-
 #: invenio_app_rdm/administration/domains/domains.py:151
-#: invenio_app_rdm/administration/users/users.py:26
-#: invenio_app_rdm/administration/users/users.py:42
+#: invenio_app_rdm/administration/roles/roles.py:85
+#: invenio_app_rdm/administration/users/users.py:31
+#: invenio_app_rdm/administration/users/users.py:53
 msgid "Updated"
 msgstr "Aktualisiert"
 
@@ -301,198 +388,311 @@ msgstr "Aktualisiert"
 msgid "Organisation"
 msgstr "Organisation"
 
-#: invenio_app_rdm/administration/records/records.py:28
-#: invenio_app_rdm/administration/records/records.py:107
-msgid "Records & files"
-msgstr "Datensätze & Dateien"
-
-#: invenio_app_rdm/administration/records/records.py:39
-#: invenio_app_rdm/administration/records/records.py:118
-msgid "Title"
-msgstr "Titel"
-
-#: invenio_app_rdm/administration/records/records.py:40
-#: invenio_app_rdm/administration/records/records.py:119
-msgid "Owner"
-msgstr "Besitzer*in"
-
-#: invenio_app_rdm/administration/records/records.py:42
-#: invenio_app_rdm/administration/records/records.py:121
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:271
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:276
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:293
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:142
-msgid "Files"
-msgstr "Dateien"
-
-#: invenio_app_rdm/administration/records/records.py:43
-#: invenio_app_rdm/administration/records/records.py:122
-msgid "Stats"
-msgstr "Statistiken"
-
-#: invenio_app_rdm/administration/records/records.py:48
-msgid "Delete record"
-msgstr "Eintrag löschen"
-
-#: invenio_app_rdm/administration/records/records.py:53
-msgid "Restore record"
-msgstr "Eintrag wiederherstellen"
-
-#: invenio_app_rdm/administration/records/records.py:105
-#: invenio_app_rdm/administration/records/records.py:106
-msgid "Drafts"
-msgstr "Entwürfe"
-
-#: invenio_app_rdm/administration/records/records.py:127
-msgid "Set quota"
-msgstr "Kontingent festlegen"
-
-#: invenio_app_rdm/administration/user_moderation/user_moderation.py:29
-#: invenio_app_rdm/administration/user_moderation/user_moderation.py:30
-#: invenio_app_rdm/administration/user_moderation/user_moderation.py:31
+#: invenio_app_rdm/administration/moderation/requests.py:37
+#: invenio_app_rdm/administration/user_moderation/user_moderation.py:32
 msgid "Moderation"
 msgstr "Moderation"
 
-#: invenio_app_rdm/administration/user_moderation/user_moderation.py:45
-#: invenio_app_rdm/administration/user_moderation/user_moderation.py:168
-#: invenio_app_rdm/administration/users/users.py:21
-msgid "User"
-msgstr "Benutzer*in"
+#: invenio_app_rdm/administration/moderation/requests.py:54
+#: invenio_app_rdm/administration/records/records.py:42
+#: invenio_app_rdm/administration/records/records.py:127
+msgid "Title"
+msgstr "Titel"
 
-#: invenio_app_rdm/administration/user_moderation/user_moderation.py:51
-#: invenio_app_rdm/administration/users/users.py:23
-#: invenio_app_rdm/administration/users/users.py:33
-msgid "Email"
-msgstr "E-Mail"
+#: invenio_app_rdm/administration/moderation/requests.py:56
+msgid "Last reply"
+msgstr "Letzte Antwort"
 
-#: invenio_app_rdm/administration/user_moderation/user_moderation.py:57
-msgid "Email domain"
-msgstr "E-Mail-Domain"
+#: invenio_app_rdm/administration/moderation/requests.py:110
+msgid "Request details"
+msgstr "Anfragedetails"
 
-#: invenio_app_rdm/administration/user_moderation/user_moderation.py:63
-msgid "Activity"
-msgstr "Aktivität"
+#: invenio_app_rdm/administration/records/records.py:30
+#: invenio_app_rdm/administration/records/records.py:115
+msgid "Deposits"
+msgstr "Einreichungen"
 
-#: invenio_app_rdm/administration/user_moderation/user_moderation.py:76
-#: invenio_app_rdm/administration/users/users.py:78
-msgid "Approve"
-msgstr "Akzeptieren"
+#: invenio_app_rdm/administration/records/records.py:43
+#: invenio_app_rdm/administration/records/records.py:128
+msgid "Owner"
+msgstr "Besitzer*in"
 
-#: invenio_app_rdm/administration/user_moderation/user_moderation.py:81
-#: invenio_app_rdm/administration/users/users.py:88
-msgid "Block"
-msgstr "Sperren"
+#: invenio_app_rdm/administration/records/records.py:45
+#: invenio_app_rdm/administration/records/records.py:130
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:303
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:309
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:330
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:175
+msgid "Files"
+msgstr "Dateien"
 
-#: invenio_app_rdm/administration/user_moderation/user_moderation.py:141
-msgid "User moderation"
-msgstr "Benutzer*innen-Verwaltung"
+#: invenio_app_rdm/administration/records/records.py:46
+#: invenio_app_rdm/administration/records/records.py:131
+msgid "Stats"
+msgstr "Statistiken"
 
-#: invenio_app_rdm/administration/user_moderation/user_moderation.py:164
-#: invenio_app_rdm/administration/users/users.py:31
-msgid "ID"
-msgstr "ID"
+#: invenio_app_rdm/administration/records/records.py:51
+msgid "Delete record"
+msgstr "Eintrag löschen"
 
-#: invenio_app_rdm/administration/user_moderation/user_moderation.py:173
-msgid "Open"
-msgstr "Offen"
+#: invenio_app_rdm/administration/records/records.py:56
+msgid "Restore record"
+msgstr "Eintrag wiederherstellen"
 
-#: invenio_app_rdm/administration/users/users.py:22
-#: invenio_app_rdm/administration/users/users.py:32
-msgid "Username"
-msgstr "Kontoname"
+#: invenio_app_rdm/administration/records/records.py:61
+msgid "Compare revisions"
+msgstr "Revisionen vergleichen"
 
-#: invenio_app_rdm/administration/users/users.py:34
-msgid "Domain "
-msgstr "Domain"
+#: invenio_app_rdm/administration/records/records.py:113
+#: invenio_app_rdm/administration/records/records.py:114
+msgid "Drafts"
+msgstr "Entwürfe"
 
-#: invenio_app_rdm/administration/users/users.py:36
-msgid "Visibility"
-msgstr "Sichtbarkeit"
+#: invenio_app_rdm/administration/records/records.py:136
+msgid "Set quota"
+msgstr "Kontingent festlegen"
 
-#: invenio_app_rdm/administration/users/users.py:38
-msgid "Confirmed at"
-msgstr "Bestätigt am"
+#: invenio_app_rdm/administration/roles/roles.py:55
+#: invenio_app_rdm/administration/roles/roles.py:56
+#: invenio_app_rdm/administration/users/users.py:43
+msgid "Roles"
+msgstr "Rollen"
 
-#: invenio_app_rdm/administration/users/users.py:39
-msgid "Verified at"
-msgstr "Verifiziert am"
-
-#: invenio_app_rdm/administration/users/users.py:40
-msgid "Blocked at"
-msgstr "Gesperrt am"
-
-#: invenio_app_rdm/administration/users/users.py:56
-#: invenio_app_rdm/administration/users/users.py:58
+#: invenio_app_rdm/administration/roles/roles.py:57
+#: invenio_app_rdm/administration/users/users.py:82
+#: invenio_app_rdm/administration/users/users.py:84
 msgid "User management"
 msgstr "Benutzer*innenverwaltung"
 
-#: invenio_app_rdm/administration/users/users.py:83
+#: invenio_app_rdm/administration/roles/roles.py:62
+#: invenio_app_rdm/administration/roles/roles.py:81
+#: invenio_app_rdm/administration/roles/roles.py:99
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:97
+msgid "Name"
+msgstr "Name"
+
+#: invenio_app_rdm/administration/roles/roles.py:63
+#: invenio_app_rdm/administration/roles/roles.py:80
+#: invenio_app_rdm/administration/user_moderation/user_moderation.py:165
+#: invenio_app_rdm/administration/users/users.py:36
+msgid "ID"
+msgstr "ID"
+
+#: invenio_app_rdm/administration/roles/roles.py:64
+#: invenio_app_rdm/administration/roles/roles.py:82
+#: invenio_app_rdm/administration/roles/roles.py:104
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/description.html:15
+msgid "Description"
+msgstr "Beschreibung"
+
+#: invenio_app_rdm/administration/roles/roles.py:65
+#: invenio_app_rdm/administration/roles/roles.py:83
+msgid "Managed"
+msgstr "Verwaltet"
+
+#: invenio_app_rdm/administration/roles/roles.py:77
+msgid "Role details"
+msgstr "Rollendetails"
+
+#: invenio_app_rdm/administration/roles/roles.py:94
+msgid "Create role"
+msgstr "Rolle erstellen"
+
+#: invenio_app_rdm/administration/roles/roles.py:114
+msgid "Edit role"
+msgstr "Rolle bearbeiten"
+
+#: invenio_app_rdm/administration/templates/semantic-ui/invenio_app_rdm/administration/requests_details.html:17
+msgid "Request "
+msgstr "Anfrage"
+
+#: invenio_app_rdm/administration/templates/semantic-ui/invenio_app_rdm/administration/requests_details.html:26
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/community-submission/index.html:38
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/file-modification/index.html:23
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/guest-access-request/index.html:30
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/quota-increase/index.html:23
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/record-deletion/index.html:23
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/subcommunity-invitation/index.html:29
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/subcommunity/index.html:29
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/user-access-request/index.html:22
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/user_dashboard.html:19
+msgid "Back to requests"
+msgstr "Zurück zu den Anfragen"
+
+#: invenio_app_rdm/administration/templates/semantic-ui/invenio_app_rdm/administration/requests_details.html:34
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/record-deletion/index.html:27
+msgid "Reason:"
+msgstr "Grund:"
+
+#: invenio_app_rdm/administration/templates/semantic-ui/invenio_app_rdm/administration/requests_details.html:36
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/record-deletion/index.html:29
+msgid "Justification:"
+msgstr "Begründung:"
+
+#: invenio_app_rdm/administration/user_moderation/user_moderation.py:30
+msgid "User Moderation"
+msgstr "Benutzer*innen-Moderation"
+
+#: invenio_app_rdm/administration/user_moderation/user_moderation.py:52
+#: invenio_app_rdm/administration/users/users.py:28
+#: invenio_app_rdm/administration/users/users.py:38
+#: invenio_app_rdm/administration/users/users.py:58
+msgid "Email"
+msgstr "E-Mail"
+
+#: invenio_app_rdm/administration/user_moderation/user_moderation.py:58
+msgid "Email domain"
+msgstr "E-Mail-Domain"
+
+#: invenio_app_rdm/administration/user_moderation/user_moderation.py:64
+msgid "Activity"
+msgstr "Aktivität"
+
+#: invenio_app_rdm/administration/user_moderation/user_moderation.py:77
+#: invenio_app_rdm/administration/users/users.py:106
+msgid "Approve"
+msgstr "Akzeptieren"
+
+#: invenio_app_rdm/administration/user_moderation/user_moderation.py:82
+#: invenio_app_rdm/administration/users/users.py:116
+msgid "Block"
+msgstr "Sperren"
+
+#: invenio_app_rdm/administration/user_moderation/user_moderation.py:142
+msgid "User moderation"
+msgstr "Benutzer*innen-Verwaltung"
+
+#: invenio_app_rdm/administration/user_moderation/user_moderation.py:174
+msgid "Open"
+msgstr "Offen"
+
+#: invenio_app_rdm/administration/users/users.py:27
+#: invenio_app_rdm/administration/users/users.py:37
+#: invenio_app_rdm/administration/users/users.py:57
+msgid "Username"
+msgstr "Kontoname"
+
+#: invenio_app_rdm/administration/users/users.py:39
+msgid "Domain "
+msgstr "Domain"
+
+#: invenio_app_rdm/administration/users/users.py:41
+msgid "Visibility"
+msgstr "Sichtbarkeit"
+
+#: invenio_app_rdm/administration/users/users.py:44
+msgid "Confirmed at"
+msgstr "Bestätigt am"
+
+#: invenio_app_rdm/administration/users/users.py:45
+msgid "Verified at"
+msgstr "Verifiziert am"
+
+#: invenio_app_rdm/administration/users/users.py:46
+msgid "Blocked at"
+msgstr "Gesperrt am"
+
+#: invenio_app_rdm/administration/users/users.py:47
+msgid "Current login"
+msgstr "Aktuelle Anmeldung"
+
+#: invenio_app_rdm/administration/users/users.py:48
+msgid "Current login IP"
+msgstr "Aktuelle Anmelde-IP"
+
+#: invenio_app_rdm/administration/users/users.py:49
+msgid "Last login"
+msgstr "Letzte Anmeldung"
+
+#: invenio_app_rdm/administration/users/users.py:50
+msgid "Last login IP"
+msgstr "Letzte Anmelde-IP"
+
+#: invenio_app_rdm/administration/users/users.py:51
+msgid "Login count"
+msgstr "Anzahl der Anmeldungen"
+
+#: invenio_app_rdm/administration/users/users.py:111
 msgid "Restore"
 msgstr "Wiederherstellen"
 
-#: invenio_app_rdm/administration/users/users.py:93
+#: invenio_app_rdm/administration/users/users.py:121
 msgid "Suspend"
 msgstr "Sperren"
 
-#: invenio_app_rdm/administration/users/users.py:129
+#: invenio_app_rdm/administration/users/users.py:152
 msgid "User details"
 msgstr "Benutzer*innendetails"
+
+#: invenio_app_rdm/administration/users/users.py:169
+msgid "Create user details"
+msgstr "Benutzer*innendetails erstellen"
+
+#: invenio_app_rdm/communities_ui/templates/semantic-ui/invenio_communities/details/browse/index.html:44
+msgid "See all"
+msgstr "Alle anzeigen"
 
 #: invenio_app_rdm/communities_ui/templates/semantic-ui/invenio_communities/records/index.html:12
 msgid "Search "
 msgstr "Suchen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/deposit.html:12
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/deposit.html:15
 msgid "New version"
 msgstr "Neue Version"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/deposit.html:16
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/deposit.html:19
 msgid "Edit upload"
 msgstr "Eintrag bearbeiten"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:51
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:57
 msgid "Information banner"
 msgstr "Informationsbanner"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:76
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:86
+msgid "Part of"
+msgstr "Teil von"
+
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:97
 msgid "Community visibility"
 msgstr "Sichtbarkeit der Community"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:77
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:98
 msgid "The community is restricted to users with access."
 msgstr ""
-"Die Community ist beschränkt auf Benutzer*innen mit Zugangsberechtigung."
+"Nur Benutzer*innen mit Zugangsberechtigung können auf diese Community "
+"zugreifen."
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:79
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:100
 msgid "Restricted"
-msgstr "Eingeschränkt"
+msgstr "Zugriffsbeschränkt"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:96
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:117
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:24
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:121
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:154
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_previewer/previewable_zip.html:51
 msgid "Preview"
 msgstr "Vorschau"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:100
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:121
 msgid "You are previewing a published record."
 msgstr "Sie befinden sich in der Vorschau eines veröffentlichten Eintrags."
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:102
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:123
 msgid "You are previewing changes that have not yet been published."
 msgstr "Vorschau unveröffentlichter Änderungen."
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:104
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:125
 msgid "You are previewing a new record that has not yet been published."
 msgstr "Vorschau eines neuen Eintrags, der noch nicht veröffentlicht wurde."
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:106
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:127
 msgid ""
 "You are previewing a new record version that has not yet been published."
 msgstr ""
 "Vorschau einer neuen Version eines Eintrags, die noch nicht veröffentlicht "
 "wurde."
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:121
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:142
 #, python-format
 msgid ""
 "\n"
@@ -504,69 +704,69 @@ msgstr ""
 "                    Es ist eine %(link_start)s neuere Version %(link_end)s des Eintrags verfügbar.\n"
 "                  "
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:145
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:166
 msgid "Record access information"
 msgstr "Informationen zu Zugriffsberechtigungen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:152
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:309
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:155
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:185
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:173
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:346
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:188
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:218
 msgid "Reason"
 msgstr "Grund"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:165
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:186
 msgid "Back-navigation"
 msgstr "Zurück"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:167
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:188
 msgid "Back to edit"
 msgstr "Zurück zum Bearbeiten"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:185
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:206
 msgid "Manage record"
 msgstr "Eintrag verwalten"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:201
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:221
 msgid "Publication date and version number"
 msgstr "Veröffentlichungsdatum und Versionsnummer"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:205
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:225
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/details.html:25
 msgid "Publication date"
 msgstr "Veröffentlichungsdatum"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:206
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:226
 msgid "Published"
 msgstr "Veröffentlicht"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:209
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:229
 #, python-brace-format
 msgid "Version {version_number}"
 msgstr "Version {version_number}"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:216
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:248
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/details.html:24
 msgid "Resource type"
 msgstr "Art der Ressource"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:226
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:258
 msgid "Access status"
 msgstr "Zugriffsstatus"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:248
-msgid "Record title and creators"
-msgstr "Titel des Eintrags und Ersteller*innen"
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:280
+msgid "Record title, authors and contributors"
+msgstr "Titel, Autor*innen und Mitwirkende des Datensatzes"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:254
-msgid "Creators and contributors"
-msgstr "Ersteller*innen und Mitwirkende"
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:286
+msgid "Authors and contributors"
+msgstr "Autor*innen und Mitwirkende"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:315
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:352
 msgid "Request access"
 msgstr "Zugriff beantragen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:317
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:354
 msgid ""
 "If you would like to request access to these files, please fill out the form"
 " below."
@@ -574,7 +774,7 @@ msgstr ""
 "Wenn Sie Zugriff auf diese Dateien beantragen möchten, füllen Sie bitte das "
 "Formular aus."
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:325
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:362
 msgid ""
 "You need to satisfy these conditions in order for this request to be "
 "accepted:"
@@ -582,24 +782,24 @@ msgstr ""
 "Sie müssen die folgenden Bedingungen erfüllen, damit diese Anfrage "
 "angenommen wird:"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:350
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:171
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:387
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:204
 msgid "System files"
 msgstr "Systemdateien"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:363
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:400
 msgid "Additional record details"
 msgstr "Weitere Details des Eintrags"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:377
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:414
 msgid "Record details"
 msgstr "Details des Eintrags"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:394
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:431
 msgid "Jump to top of page"
 msgstr "Zum Anfang der Seite springen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:396
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/detail.html:433
 msgid "Jump up"
 msgstr "Zum Seitenbeginn"
 
@@ -649,7 +849,7 @@ msgstr ""
 "Referenzierung weiterhin aktiv."
 
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/restricted_with_doi_tombstone.html:27
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/tombstone.html:55
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/tombstone.html:60
 msgid "Identifier:"
 msgstr "Identifier:"
 
@@ -685,17 +885,21 @@ msgstr "Grund für die Löschung:"
 
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/tombstone.html:38
 msgid "Removed by:"
-msgstr "Gelöscht von:"
+msgstr "Gelöscht durch:"
 
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/tombstone.html:42
+msgid "Deletion Policy:"
+msgstr "Löschrichtlinie:"
+
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/tombstone.html:47
 msgid "Removal note:"
-msgstr "Lösch-Notiz:"
+msgstr "Löschnotiz:"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/tombstone.html:46
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/tombstone.html:51
 msgid "Date of removal:"
-msgstr "Lösch-Datum:"
+msgstr "Löschdatum:"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/tombstone.html:50
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/tombstone.html:55
 msgid "Citation:"
 msgstr "Zitation:"
 
@@ -720,9 +924,12 @@ msgid "Not you?"
 msgstr "Nicht Sie?"
 
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/access-form.html:31
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:113
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:145
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:153
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:114
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:117
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:148
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:151
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:158
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:161
 msgid "Log out"
 msgstr "Ausloggen"
 
@@ -735,9 +942,8 @@ msgid "Send message"
 msgstr "Nachricht senden"
 
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/creatibutors.html:16
-#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/macros/request_header.html:73
-msgid "Creators"
-msgstr "Ersteller*innen"
+msgid "Authors/Creators"
+msgstr "Autor*innen/Ersteller*innen"
 
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/creatibutors.html:34
 msgid "Contributors"
@@ -746,10 +952,6 @@ msgstr "Mitwirkende"
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/description.html:14
 msgid "Record description"
 msgstr "Beschreibung des Eintrags"
-
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/description.html:15
-msgid "Description"
-msgstr "Beschreibung"
 
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/details.html:38
 msgid "Additional details"
@@ -786,61 +988,61 @@ msgid "References"
 msgstr "Referenzen"
 
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:17
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:55
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:53
 msgid "Views"
 msgstr "Ansichten"
 
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:25
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:75
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:73
 msgid "Downloads"
 msgstr "Downloads"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:36
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:39
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:34
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:37
 msgid "Show more details"
 msgstr "Weitere Details anzeigen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:37
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:35
 msgid "Show less details"
 msgstr "Weniger Details anzeigen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:48
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:70
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:90
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:112
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:46
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:68
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:88
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:110
 msgid "All versions"
 msgstr "Alle Versionen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:49
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:71
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:91
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:113
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:47
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:69
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:89
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:111
 msgid "This version"
 msgstr "Diese Version"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:62
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:82
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:102
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:60
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:80
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:100
 msgid "More info"
 msgstr "Weitere Informationen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:67
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:65
 msgid "Total views"
 msgstr "Zahl der Zugriffe"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:87
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:85
 msgid "Total downloads"
 msgstr "Zahl der Downloads"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:95
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:93
 msgid "Data volume"
 msgstr "Datengröße"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:107
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:105
 msgid "Total data volume"
 msgstr "Gesamtgröße"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:119
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/stats.html:117
 msgid "More info on how stats are collected."
 msgstr "Nähere Informationen dazu, wie die Statistiken erfasst werden."
 
@@ -874,8 +1076,8 @@ msgid "Imprint"
 msgstr "Verlag"
 
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/details.html:29
-msgid "Awarding university"
-msgstr "Verleihende Universität"
+msgid "Thesis"
+msgstr "Dissertation"
 
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/details.html:30
 msgid "Conference"
@@ -907,31 +1109,39 @@ msgstr "Externe Ressourcen"
 msgid "Keywords and subjects"
 msgstr "Klassifikationen und Schlagwörter"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:14
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:16
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/detail.html:162
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/detail.html:191
-#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/macros/request_header.html:61
-#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/user-access-request/index.html:43
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:15
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:18
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/detail.html:168
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/detail.html:199
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/macros/request_header.html:81
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/user-access-request/index.html:35
 msgid "Opens in new tab"
 msgstr "In neuem Tab öffnen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:14
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:16
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:15
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:18
 msgid "Read more"
 msgstr "Mehr lesen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:23
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:26
 msgid "Rights"
 msgstr "Rechte"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:54
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:30
+msgid "License"
+msgstr "Lizenz"
+
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:58
 msgid "Close"
 msgstr "Schließen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:58
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:61
 msgid "No further description."
 msgstr "Keine weitere Beschreibung."
+
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/licenses.html:70
+msgid "Copyright"
+msgstr "Urheberrecht"
 
 #: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/details/side_bar/locations.html:14
 msgid "Geographic locations"
@@ -961,73 +1171,100 @@ msgstr "Geändert"
 msgid "Versions"
 msgstr "Versionen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:17
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:22
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:27
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:88
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:89
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:20
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:21
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:97
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:98
 msgid "profile"
 msgstr "Profil"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:71
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:75
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:76
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:80
 msgid "Show affiliations"
-msgstr "Zugehörigkeiten anzeigen"
+msgstr "Affiliationen anzeigen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:72
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:77
 msgid "Hide affiliations"
-msgstr "Zugehörigkeit verbergen"
+msgstr "Affiliation verbergen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:79
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/creatibutors.html:84
 msgid "Affiliations for"
-msgstr "Zugehörigkeiten für"
+msgstr "Affiliationen für"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/detail.html:119
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/detail.html:68
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/detail.html:71
+msgid "Missing description type!"
+msgstr "Fehlender Beschreibungs-Typ!"
+
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/detail.html:91
+msgid "Unknown date type"
+msgstr "Unbekannter Datumstyp"
+
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/detail.html:131
 msgid "Open external link"
 msgstr "Externen Link öffnen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/detail.html:297
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/detail.html:387
 msgid "Conference website"
 msgstr "Konferenz-Website"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/doi.html:9
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/doi.html:24
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/doi.html:10
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/doi.html:26
+#: invenio_app_rdm/records_ui/views/deposits.py:114
 msgid "DOI"
 msgstr "DOI"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/doi.html:15
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/doi.html:17
 msgid "Get the DOI badge!"
-msgstr "Holen Sie sich das DOI-Abzeichen!"
+msgstr "Holen Sie sich das DOI-Badge!"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/doi.html:21
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/doi.html:23
 msgid "DOI Badge"
 msgstr "DOI-Abzeichen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:44
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:51
 msgid "File preview"
 msgstr "Dateivorschau"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:76
-msgid "Name"
-msgstr "Name"
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:66
+msgid "This file cannot be previewed"
+msgstr "Diese Datei hat keine Vorschau"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:77
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:69
+msgid ""
+"This file is an external reference and not stored directly in this repository.\n"
+"To access its content, please download it and open it locally."
+msgstr ""
+"Diese Datei ist ein externer Verweis und wird nicht direkt in diesem Repository gespeichert.\n"
+"Um auf ihren Inhalt zuzugreifen, laden Sie sie bitte herunter und öffnen Sie sie lokal."
+
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:98
 msgid "Size"
 msgstr "Größe"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:82
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:106
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_previewer/previewable_zip.html:74
 msgid "Download all"
 msgstr "Alle herunterladen"
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:111
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:142
+msgid "Checksum not yet calculated."
+msgstr "Prüfsumme wurde noch nicht berechnet."
+
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:143
 msgid ""
 "This is the file fingerprint (checksum), which can be used to verify the "
 "file integrity."
 msgstr ""
-"Hier finden Sie die Prüfsumme, die zur Überprüfung der Dateiintegrität "
+"Dies ist die Prüfsumme der Datei, die zur Überprüfung der Dateiintegrität "
 "verwendet werden kann."
 
-#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:125
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:149
+msgid "N/A (external)"
+msgstr "Nicht verfügbar (extern)"
+
+#: invenio_app_rdm/records_ui/templates/semantic-ui/invenio_app_rdm/records/macros/files.html:158
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_previewer/previewable_zip.html:56
 msgid "Download"
 msgstr "Herunterladen"
 
@@ -1047,17 +1284,25 @@ msgstr "Version"
 msgid "No DOI available"
 msgstr "Kein DOI verfügbar"
 
-#: invenio_app_rdm/records_ui/views/deposits.py:71
+#: invenio_app_rdm/records_ui/views/deposits.py:113
+msgid "Digital Object Identifier"
+msgstr "Digital Object Identifier"
+
+#: invenio_app_rdm/records_ui/views/deposits.py:115
+msgid "Copy/paste your existing DOI here..."
+msgstr "Kopieren Sie Ihren bestehenden DOI und fügen diesen hier ein ..."
+
+#: invenio_app_rdm/records_ui/views/deposits.py:119
 #, python-format
 msgid "Discard the reserved %(scheme_label)s."
 msgstr "Verwerfen Sie das reservierte %(scheme_label)s."
 
-#: invenio_app_rdm/records_ui/views/deposits.py:74
+#: invenio_app_rdm/records_ui/views/deposits.py:122
 #, python-format
 msgid "Get a %(scheme_label)s now!"
 msgstr "Holen Sie sich jetzt ein %(scheme_label)s!"
 
-#: invenio_app_rdm/records_ui/views/deposits.py:77
+#: invenio_app_rdm/records_ui/views/deposits.py:125
 #, python-format
 msgid ""
 "Reserve a %(scheme_label)s by pressing the button (so it can be included in "
@@ -1068,7 +1313,7 @@ msgstr ""
 " vor dem Hochladen in Dateien eingefügt werden kann). Das %(scheme_label)s "
 "wird registriert, wenn Ihr Upload veröffentlicht wird."
 
-#: invenio_app_rdm/records_ui/views/deposits.py:83
+#: invenio_app_rdm/records_ui/views/deposits.py:131
 #, python-format
 msgid ""
 "A %(scheme_label)s allows your upload to be easily and unambiguously cited. "
@@ -1077,46 +1322,76 @@ msgstr ""
 "Ein %(scheme_label)s ermöglicht es, Ihren Upload einfach und eindeutig zu "
 "zitieren. Beispiel: 10.1234/foo.bar"
 
-#: invenio_app_rdm/records_ui/views/deposits.py:197
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/searchbar.html:11
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/searchbar.html:19
+#: invenio_app_rdm/records_ui/views/deposits.py:246
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/searchbar.html:18
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/searchbar.html:31
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/searchbar.html:40
 msgid "All"
 msgstr "Alle"
+
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/user_dashboard.html:28
+msgid "View Community"
+msgstr "Community ansehen"
 
 #: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/community-invitation/community_dashboard.html:21
 msgid "Back to invitations"
 msgstr "Zurück zu den Einladungen"
 
-#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/community-invitation/user_dashboard.html:19
-#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/community-submission/index.html:31
-#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/guest-access-request/index.html:34
-#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/user-access-request/index.html:28
-msgid "Back to requests"
-msgstr "Zurück zu den Anfragen"
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/community-membership-request/community_dashboard.html:22
+msgid "Back to membership requests"
+msgstr "Zurück zu den Mitgliedschaftsanfragen"
 
-#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/community-submission/index.html:52
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/community-submission/index.html:59
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/file-modification/index.html:44
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/quota-increase/index.html:48
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/record-deletion/index.html:51
 msgid "Conversation"
 msgstr "Gesprächsverlauf"
 
-#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/community-submission/index.html:64
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/community-submission/index.html:71
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/file-modification/index.html:56
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/quota-increase/index.html:60
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/record-deletion/index.html:63
 msgid "Record"
 msgstr "Eintrag"
 
-#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/guest-access-request/index.html:13
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/community-submission/index.html:84
+msgid "Checks"
+msgstr "Überprüfungen"
+
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/guest-access-request/index.html:17
 msgid "Access request"
-msgstr "Antrag auf Zugang"
+msgstr "Zugriffsanfrage"
 
-#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/macros/request_header.html:25
-msgid "View Community"
-msgstr "Community ansehen"
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/guest-access-request/index.html:35
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/guest-access-request/index.html:51
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/user-access-request/index.html:27
+msgid "Access level:"
+msgstr "Zugriffsebene:"
 
-#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/macros/request_header.html:63
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/macros/request_header.html:83
 msgid "View record"
 msgstr "Eintrag ansehen"
 
-#: invenio_app_rdm/theme/views.py:132
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/macros/request_header.html:93
+msgid "Creators"
+msgstr "Ersteller*innen"
+
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/quota-increase/index.html:27
+msgid "Quota size:"
+msgstr "Kontingentgröße:"
+
+#: invenio_app_rdm/requests_ui/templates/semantic-ui/invenio_requests/user-access-request/index.html:31
+msgid "Record:"
+msgstr "Datensatz:"
+
+#: invenio_app_rdm/theme/views.py:128
 msgid "Notification preferences were updated."
 msgstr "Benachrichtigungs-Einstellungen wurden aktualisiert."
+
+#: invenio_app_rdm/theme/templates/semantic-ui/flask_multiprofiler/index.html:13
+msgid "Profiler"
+msgstr "Profiler"
 
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/footer.html:18
 msgid "About InvenioRDM"
@@ -1200,43 +1475,45 @@ msgstr "Posteingang"
 
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_frontpage.html:36
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_frontpage.html:37
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/searchbar.html:58
 msgid "Search"
 msgstr "Suchen"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:18
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:16
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:19
 msgid "Log in"
 msgstr "Einloggen"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:22
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:24
 msgid "Sign up"
 msgstr "Registrieren"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:39
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:41
 msgid "Quick create"
 msgstr "Schnell erstellen"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:56
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:58
 msgid "Actions"
 msgstr "Aktionen"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:77
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:120
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:79
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/header_login.html:124
 msgid "My account"
 msgstr "Mein Konto"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:12
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:13
 msgid "You've successfully installed InvenioRDM!"
 msgstr "Sie haben InvenioRDM erfolgreich installiert!"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:14
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:15
 msgid "What is ahead?"
 msgstr "Was liegt nun vor Ihnen?"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:24
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:25
 msgid "Configure"
 msgstr "Konfigurieren"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:27
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:28
 msgid ""
 "Configure the datamodel, resource types, permissions and much more to make "
 "it suit your needs! For more information on how to do it visit the"
@@ -1245,15 +1522,15 @@ msgstr ""
 "vieles mehr, um es an Ihre Bedürfnisse anzupassen! Für weitere "
 "Informationen, wie Sie dies tun können, besuchen Sie die"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:29
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:30
 msgid "configuration section in the docs"
 msgstr "Konfigurationsbereich in der Dokumentation"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:41
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:42
 msgid "Customize"
 msgstr "Anpassen"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:44
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:45
 msgid ""
 "Customize the layout and adapt the styling to match your institution's. See "
 "how to do so"
@@ -1261,44 +1538,49 @@ msgstr ""
 "Verändern Sie das Layout und das Styling, um es an die Anforderungen Ihrer "
 "Institution anzupassen. Schauen Sie sich an, wie Sie dies tun können"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:46
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:47
 msgid "here"
 msgstr "hier"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:57
-msgid "Run it!"
-msgstr "Los!"
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:58
+msgid "Use it!"
+msgstr "Nutzen Sie es!"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:59
-msgid "Run your InvenioRDM instance locally or in containers."
-msgstr "Führen Sie Ihre InvenioRDM-Instanz lokal oder in Containern aus."
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:60
+msgid "Use and explore your InvenioRDM instance."
+msgstr "Nutzen und erkunden Sie Ihre InvenioRDM-Instanz."
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:61
-msgid "Run"
-msgstr "Ausführen"
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:62
+msgid "Use"
+msgstr "Nutzen"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:75
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:76
 msgid "Docs"
 msgstr "Docs"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:84
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:85
 msgid "Code"
 msgstr "Code"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:91
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:92
 msgid "To disable this section, add"
 msgstr "Um diesen Abschnitt zu deaktivieren, fügen Sie"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:93
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/intro_section.html:94
 msgid "to your invenio.cfg file."
 msgstr "zu Ihrer invenio.cfg-Datei hinzu."
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/searchbar.html:6
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/searchbar.html:8
+msgid "In this collection"
+msgstr "In dieser Sammlung"
+
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/searchbar.html:13
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/searchbar.html:26
 msgid "In this community"
 msgstr "In dieser Community"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/searchbar.html:30
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/searchbar.html:31
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/searchbar.html:51
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/searchbar.html:52
 msgid "Search records"
 msgstr "Nach Einträgen suchen"
 
@@ -1307,7 +1589,7 @@ msgstr "Nach Einträgen suchen"
 msgid "Powered by"
 msgstr "Powered by"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:13
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:12
 msgid ""
 "The following files were flagged as 'unhealthy'. This means that the "
 "checksum check failed or timed out. Please take any action if needed."
@@ -1316,62 +1598,64 @@ msgstr ""
 "die Prüfzifferprüfung fehlgeschlagen oder zeitlich abgelaufen ist. Bitte "
 "ergreifen Sie gegebenenfalls Maßnahmen."
 
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:15
+#, python-brace-format
+msgid "ID: {}"
+msgstr "ID: {}"
+
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:16
-#, python-format
-msgid "ID: %s"
-msgstr "ID: %s"
+#, python-brace-format
+msgid "URI: {}"
+msgstr "URI: {}"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:17
-#, python-format
-msgid "URI: %s"
-msgstr "URI: %s"
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:18
+#, python-brace-format
+msgid "Name: {}"
+msgstr "Name: {}"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:19
-#, python-format
-msgid "Name: %s"
-msgstr "Name: %s"
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:20
+#, python-brace-format
+msgid "Created: {}"
+msgstr "Erstellt: {}"
 
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:21
-#, python-format
-msgid "Created: %s"
-msgstr "Erstellt: %s"
+#, python-brace-format
+msgid "Checksum: {}"
+msgstr "Prüfsumme: {}"
 
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:22
-#, python-format
-msgid "Checksum: %s"
-msgstr "Prüfziffer: %s"
+#, python-brace-format
+msgid "Last check date: {}"
+msgstr "Letztes Überprüfungsdatum: {}"
 
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:23
-#, python-format
-msgid "Last check date: %s"
-msgstr "Letztes Prüfdatum: %s"
+#, python-brace-format
+msgid "Last check FAILED with result: {}"
+msgstr "Letzte Überprüfung FEHLGESCHLAGEN mit Ergebnis: {}"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:24
-#, python-format
-msgid "Last check FAILED with result: %s"
-msgstr "Letzte Prüfung FEHLGESCHLAGEN mit Ergebnis: %s"
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:25
+#, python-brace-format
+msgid "Record: {}"
+msgstr "Datensatz: {}"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:26
-#, python-format
-msgid "Record: %s/records/%s"
-msgstr "Datensatz: %s/records/%s"
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:28
+#, python-brace-format
+msgid "Draft: {}"
+msgstr "Entwurf: {}"
 
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/files_integrity_report/email/files_integrity_report.html:29
-#, python-format
-msgid "Draft: %s/uploads/%s"
-msgstr "Entwurf: %s/uploads/%s"
-
-#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/help/search.de.html:9
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/help/search.de.html:10
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/help/search.en.html:8
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/help/search.sv.html:8
 msgid "Search guide"
 msgstr "Suchanleitung"
 
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/help/statistics.de.html:9
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/help/statistics.en.html:8
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/help/statistics.sv.html:8
 msgid "FAQ statistics"
 msgstr "Häufig gestellte Fragen zu den Statistiken"
 
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/help/versioning.de.html:9
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/help/versioning.en.html:8
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/help/versioning.sv.html:8
 msgid "FAQ versioning"
@@ -1380,6 +1664,24 @@ msgstr "Häufig gestellte Fragen zur Versionierung"
 #: invenio_app_rdm/theme/templates/semantic-ui/invenio_app_rdm/macros/records_list.html:10
 msgid "Recent uploads"
 msgstr "Aktuelle Uploads"
+
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_previewer/latest_record.html:13
+#, python-format
+msgid ""
+"\n"
+"        You are viewing a file from an older version of this record. %(link_start)sView latest record%(link_end)s.\n"
+"      "
+msgstr ""
+"Sie sehen eine Datei aus einer älteren Version dieses Datensatzes. "
+"%(link_start)sNeuesten Datensatz anzeigen%(link_end)s."
+
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_previewer/previewable_zip.html:24
+msgid "Full screen"
+msgstr "Vollbild"
+
+#: invenio_app_rdm/theme/templates/semantic-ui/invenio_previewer/previewable_zip.html:30
+msgid "The previewer is not showing all the files."
+msgstr "Die Vorschau zeigt nicht alle Dateien an."
 
 #: invenio_app_rdm/theme/templates/themes/default/invenio_app_rdm/site_footer.html:22
 msgid "Verified community"
