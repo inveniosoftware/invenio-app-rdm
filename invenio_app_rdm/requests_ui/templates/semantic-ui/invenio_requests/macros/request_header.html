@@ -5,7 +5,10 @@
 #}
 
 
-{%- from "invenio_app_rdm/records/macros/creatibutors.html" import show_creatibutors %}
+{%- from "invenio_app_rdm/records/macros/creatibutors.html" import
+    creatibutors_landing_modal,
+    creatibutors_show_all_link,
+    show_creatibutors -%}
 
 {% macro member_request_header(back_button_url=None, back_button_text=None, request=None, accepted=False) %}
   {#
@@ -87,9 +90,26 @@
     <h2 class="ui header request-header">{{ request.title }}</h2>
     <p class="ui header">{{ request.description|safe }}</p>
     {% if record %}
+      {% set creatibutors_inline_list_threshold = 10 %}
+      {%- set all_creators = record.metadata.creators -%}
+      {%- set creator_count = all_creators | length -%}
+      {%- set use_controls = creator_count > creatibutors_inline_list_threshold -%}
       <ul class="creatibutors" aria-label="{{ _('Creators') }}">
-        {{ show_creatibutors(record.metadata.creators) }}
+        {{ show_creatibutors(all_creators[:creatibutors_inline_list_threshold] if use_controls else all_creators) }}
+        {%- if use_controls %}
+        <li class="creatibutor-et-al">
+          <em>{{ _('et al.') }}</em>
+          {{ creatibutors_show_all_link('request-creators', creator_count, _('authors')) }}
+        </li>
+        {%- endif %}
       </ul>
+      {%- if use_controls %}
+      {% call creatibutors_landing_modal('request-creators', creator_count, _('authors'), _('Authors/Creators')) %}
+        <ul class="creatibutors">
+          {{ show_creatibutors(all_creators) }}
+        </ul>
+      {% endcall %}
+      {%- endif %}
     {% endif %}
   </div>
 {% endmacro %}
