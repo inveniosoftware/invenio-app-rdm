@@ -429,13 +429,13 @@ def record_export(
 @pass_is_preview
 @pass_include_deleted
 @pass_record_or_draft(expand=False)
-@pass_file_metadata
+@pass_file_item(is_media=False)
 @pass_is_iframe
 def record_file_preview(
     pid_value,
     record=None,
     pid_type="recid",
-    file_metadata=None,
+    file_item=None,
     is_preview=False,
     include_deleted=False,
     is_iframe=False,
@@ -445,14 +445,14 @@ def record_file_preview(
     url = url_for(
         "invenio_app_rdm_records.record_file_download",
         pid_value=pid_value,
-        filename=file_metadata.data["key"],
+        filename=file_item.data["key"],
         preview=1 if is_preview else 0,
     )
 
     # Find a suitable previewer
-    fileobj = PreviewFile(file_metadata, pid_value, record, url, is_iframe)
+    fileobj = PreviewFile(file_item, pid_value, record, url, is_iframe)
     # Try to see if specific previewer preference is set for the file
-    file_previewer = (file_metadata.data.get("metadata") or {}).get("previewer")
+    file_previewer = (file_item.data.get("metadata") or {}).get("previewer")
     if file_previewer:
         previewer = current_previewer.previewers.get(file_previewer)
         if previewer and previewer.can_preview(fileobj):
