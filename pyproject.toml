@@ -151,6 +151,9 @@ opensearch1 = [
 opensearch2 = [
   "invenio-search[opensearch2]>=3.0.0,<4.0.0",
 ]
+opensearch3 = [
+  "invenio-search[opensearch3]>=4.0.0,<5.0.0",
+]
 profiler = [
   "flask-multiprofiler>=0.1.0",
 ]
