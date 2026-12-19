@@ -289,7 +289,17 @@ def pass_container_item():
             file_service = current_service_registry.get("files")
 
             try:
-                item = file_service.extract_container_item(**extract_kwargs)
+                try:
+                    item = file_service.extract_container_item(**extract_kwargs)
+                except NotImplementedError as exc:
+                    current_app.logger.info(
+                        "Container item extraction rejected for record %s, file %s, path %s: %s",
+                        pid_value,
+                        file_key,
+                        path,
+                        exc,
+                    )
+                    abort(422)
 
                 kwargs["container_item"] = item
                 return f(**kwargs)
