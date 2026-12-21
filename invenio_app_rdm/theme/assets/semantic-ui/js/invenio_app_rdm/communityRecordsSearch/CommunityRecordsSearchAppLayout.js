@@ -11,7 +11,7 @@ import {
 } from "@js/invenio_search_ui/components";
 import { i18next } from "@translations/invenio_app_rdm/i18next";
 import { useState } from "react";
-import { Count, Sort } from "react-searchkit";
+import { RDMResultOptions } from "../search/components";
 import { Button, Container, Grid } from "semantic-ui-react";
 import { GridResponsiveSidebarColumn } from "react-invenio-forms";
 import PropTypes from "prop-types";
@@ -39,29 +39,10 @@ export const CommunityRecordsSearchAppLayout = ({ config, appName = "" }) => {
           floated="right"
           verticalAlign="middle"
         >
-          {/* Flex layout keeps count on one line and aligns sort controls */}
-          <div className="flex align-items-center justify-space-between">
-            <div className="community-records-search-count">
-              <Count
-                label={(cmp) => (
-                  <>
-                    {cmp} {i18next.t("results found")}
-                  </>
-                )}
-              />
-            </div>
-            <div className="community-records-search-sort">
-              <Sort
-                values={config.sortOptions}
-                label={(cmp) => (
-                  <>
-                    <label className="mr-10">{i18next.t("Sort by")}</label>
-                    {cmp}
-                  </>
-                )}
-              />
-            </div>
-          </div>
+          <RDMResultOptions
+            sortOptions={config.sortOptions}
+            countLabel={i18next.t("results found")}
+          />
         </Grid.Column>
 
         <Grid.Row>
