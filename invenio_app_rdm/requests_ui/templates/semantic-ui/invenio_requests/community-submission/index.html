@@ -123,3 +123,10 @@
 
   </div>
 {% endblock request_timeline %}
+
+{%- block javascript %}
+  {{ super() }}
+  {%- if config.COMMUNITIES_BLOCKED_USERS_ENABLED %}
+    {{ webpack['invenio-communities-block-user-button.js'] }}
+  {%- endif %}
+{%- endblock javascript %}
