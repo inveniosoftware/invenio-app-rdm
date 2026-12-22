@@ -7,6 +7,17 @@
 
 {%- from "invenio_app_rdm/records/macros/creatibutors.html" import show_creatibutors %}
 
+{% macro block_user_button_if_enabled(request) %}
+  {#
+    Imports the button only when the feature is on, so instances with an
+    invenio-communities without this template still render the page.
+  #}
+  {%- if config.COMMUNITIES_BLOCKED_USERS_ENABLED %}
+    {%- from "invenio_communities/requests/block_user_button.html" import block_user_button %}
+    {{ block_user_button(request) }}
+  {%- endif %}
+{% endmacro %}
+
 {% macro member_request_header(back_button_url=None, back_button_text=None, request=None, accepted=False) %}
   {#
     Renders the member request header block with:
@@ -27,6 +38,7 @@
 
     <div id="request-actions" class="flex align-items-center ml-auto mb-10">
     </div>
+    {{ block_user_button_if_enabled(request) }}
   </div>
 
   <h2 class="ui header">{{ request.title }}</h2>
@@ -81,6 +93,7 @@
         </a>
       {% endif %}
     </div>
+    {{ block_user_button_if_enabled(request) }}
   </div>
 
   <div class="rel-mt-2">
