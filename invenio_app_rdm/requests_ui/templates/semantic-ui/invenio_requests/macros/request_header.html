@@ -30,7 +30,7 @@
   </div>
 
   <h2 class="ui header">{{ request.title }}</h2>
-  <p class="ui header">{{ request.description|safe }}</p>
+  <p class="ui header">{{ (request.description or '') | sanitize_html | safe }}</p>
 
   <div class="ui divider"></div>
 {% endmacro %}
@@ -85,7 +85,7 @@
 
   <div class="rel-mt-2">
     <h2 class="ui header request-header">{{ request.title }}</h2>
-    <p class="ui header">{{ request.description|safe }}</p>
+    <p class="ui header">{{ (request.description or '') | sanitize_html | safe }}</p>
     {% if record %}
       <ul class="creatibutors" aria-label="{{ _('Creators') }}">
         {{ show_creatibutors(record.metadata.creators) }}
