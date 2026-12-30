@@ -29,7 +29,7 @@
   </div>
 
   <h2 class="ui header">{{ invenio_request.title }}</h2>
-  <p class="ui header">{{ invenio_request.description|safe }}</p>
+  <p class="ui header">{{ (invenio_request.description or '') | sanitize_html | safe }}</p>
 
   <div class="ui divider"></div>
 {% endblock %}
